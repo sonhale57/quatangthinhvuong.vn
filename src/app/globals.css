@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-nunito-sans), "Nunito Sans", sans-serif;
+
+  /* Brand Palette */
+  --color-paper: #FAF7F2;
+  --color-paperAlt: #F2ECE1;
+  --color-vermilion: #8B1E24;
+  --color-vermilionDark: #6A1419;
+  --color-antiqueGold: #B8860B;
+  --color-antiqueGoldLight: #E5C168;
+  --color-ink: #231F20;
+  --color-inkMuted: #5C5552;
+  --color-borderWarm: #E6DEC8;
+
+  /* shadcn/ui Semantic Tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+}
+
+:root {
+  --radius: 8px;
+  --background: #FAF7F2;
+  --foreground: #231F20;
+  --card: #FFFFFF;
+  --card-foreground: #231F20;
+  --popover: #FFFFFF;
+  --popover-foreground: #231F20;
+  --primary: #8B1E24;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F2ECE1;
+  --secondary-foreground: #231F20;
+  --muted: #F2ECE1;
+  --muted-foreground: #5C5552;
+  --accent: #F2ECE1;
+  --accent-foreground: #231F20;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #E6DEC8;
+  --input: #E6DEC8;
+  --ring: #8B1E24;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-nunito-sans), "Nunito Sans", sans-serif;
+  background-color: #FAF7F2;
+  color: #231F20;
+  overflow-x: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.editorial-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #B8860B 50%, transparent 100%);
+}
+
+/* Marquee logo khách hàng chạy vô hạn từ phải sang trái */
+.customer-marquee-viewport {
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.customer-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: customer-marquee-rtl 32s linear infinite;
+  will-change: transform;
+}
+
+.customer-marquee-viewport:hover .customer-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes customer-marquee-rtl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Slider Carousel Đánh giá khách hàng */
+.testimonial-track {
+  display: flex;
+  gap: 1.5rem;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* ==================== HỆ THỐNG 3 GIAO DIỆN NỀN (KHÔNG ÁP DỤNG CHO HERO SECTION) ==================== */
+#themedSections {
+  position: relative;
+  transition: background-color 0.45s ease, color 0.35s ease;
+}
+
+.theme-watermark-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+  transition: opacity 0.45s ease;
+}
+
+/* Style 1: Di Sản Trống Đồng & Mây Ngũ Sắc (#fcfaf6) */
+#themedSections[data-theme="style-1"] {
+  background-color: #fcfaf6;
+}
+
+#themedSections[data-theme="style-1"] .theme-watermark-layer {
+  background-image: url("/themes/bg-style-1.jpg");
+  opacity: 0.20;
+}
+
+#themedSections[data-theme="style-1"] #phan-loai {
+  background-color: rgba(252, 250, 246, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+#themedSections[data-theme="style-1"] .bg-white:not(#phan-loai) {
+  background-color: rgba(255, 253, 249, 0.85);
+}
+
+#themedSections[data-theme="style-1"] .border-borderWarm {
+  border-color: #e5d5be;
+}
+
+/* Style 2: Xuân Đào Mai & Chim Én (#f9f7f4) */
+#themedSections[data-theme="style-2"] {
+  background-color: #f9f7f4;
+}
+
+#themedSections[data-theme="style-2"] .theme-watermark-layer {
+  background-image: url("/themes/bg-style-2.jpg");
+  opacity: 0.22;
+}
+
+#themedSections[data-theme="style-2"] #phan-loai {
+  background-color: rgba(249, 247, 244, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+#themedSections[data-theme="style-2"] .bg-white:not(#phan-loai) {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+#themedSections[data-theme="style-2"] .border-borderWarm {
+  border-color: #dfd7cd;
+}
+
+/* Style 3: Hoàng Gia Cát Tường — Dark Luxury (#0b1325 -> #0d1726 & Metallic Gold #c5a059) */
+#themedSections[data-theme="style-3"] {
+  background: linear-gradient(180deg, #0b1325 0%, #0d1726 100%);
+  color: #f5f0e6;
+}
+
+#themedSections[data-theme="style-3"] .theme-watermark-layer {
+  background-image: url("/themes/bg-style-3.jpg");
+  opacity: 0.14;
+}
+
+#themedSections[data-theme="style-3"] #phan-loai {
+  background-color: rgba(11, 19, 37, 0.92) !important;
+  backdrop-filter: blur(12px);
+  border-color: rgba(197, 160, 89, 0.25) !important;
+}
+
+#themedSections[data-theme="style-3"] .bg-white:not(#phan-loai) {
+  background-color: rgba(17, 29, 54, 0.86) !important;
+}
+
+#themedSections[data-theme="style-3"] .bg-white\/90 {
+  background-color: rgba(11, 19, 37, 0.88) !important;
+  color: #f5f0e6 !important;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+}
+
+#themedSections[data-theme="style-3"] .bg-paper,
+#themedSections[data-theme="style-3"] .bg-paper\/70 {
+  background-color: rgba(11, 19, 37, 0.78) !important;
+}
+
+#themedSections[data-theme="style-3"] .hover\:bg-paper\/60:hover {
+  background-color: rgba(24, 39, 71, 0.65) !important;
+}
+
+#themedSections[data-theme="style-3"] .border-borderWarm,
+#themedSections[data-theme="style-3"] .border-borderWarm\/60 {
+  border-color: rgba(197, 160, 89, 0.24) !important;
+}
+
+#themedSections[data-theme="style-3"] .hover\:border-antiqueGold:hover {
+  border-color: #c5a059 !important;
+}
+
+#themedSections[data-theme="style-3"] .text-ink {
+  color: #f5f0e6 !important;
+}
+
+#themedSections[data-theme="style-3"] .bg-antiqueGoldLight.text-ink {
+  color: #0b1325 !important;
+}
+
+#themedSections[data-theme="style-3"] .text-inkMuted,
+#themedSections[data-theme="style-3"] .text-inkMuted\/80 {
+  color: #b5bfd3 !important;
+}
+
+#themedSections[data-theme="style-3"] .text-antiqueGold {
+  color: #c5a059 !important;
+}
+
+#themedSections[data-theme="style-3"] .text-vermilion {
+  color: #e5c168 !important;
+}
+
+#themedSections[data-theme="style-3"] .group:hover .group-hover\:text-vermilion {
+  color: #e5c168 !important;
+}
+
+#themedSections[data-theme="style-3"] .bg-vermilion\/10,
+#themedSections[data-theme="style-3"] .bg-antiqueGold\/15 {
+  background-color: rgba(197, 160, 89, 0.16) !important;
+}
+
+#themedSections[data-theme="style-3"] .filter-btn.active {
+  background-color: #c5a059 !important;
+  border-color: #c5a059 !important;
+  color: #0b1325 !important;
+}
+
+#themedSections[data-theme="style-3"] input::placeholder,
+#themedSections[data-theme="style-3"] textarea::placeholder {
+  color: rgba(181, 191, 211, 0.55) !important;
+}
+
+#themedSections[data-theme="style-3"] select option {
+  background-color: #111d36;
+  color: #f5f0e6;
+}

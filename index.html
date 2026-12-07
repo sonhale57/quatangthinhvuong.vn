@@ -1,0 +1,2722 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quà tặng Thịnh Vượng - Gói quà tặng Doanh nghiệp</title>
+  <!-- Google Fonts: Nunito Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap"
+    rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Nunito Sans"', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAF7F2',
+            paperAlt: '#F2ECE1',
+            vermilion: '#8B1E24',
+            vermilionDark: '#6A1419',
+            antiqueGold: '#B8860B',
+            antiqueGoldLight: '#E5C168',
+            ink: '#231F20',
+            inkMuted: '#5C5552',
+            borderWarm: '#E6DEC8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Thiết lập cơ bản & phông chữ Nunito Sans */
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background-color: #FAF7F2;
+      color: #231F20;
+      overflow-x: hidden;
+    }
+
+    /* Thanh cuộn tinh tế */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #D6CBB8;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8B1E24;
+    }
+
+    /* Ẩn thanh cuộn ngang cho thanh filter trên mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Hiệu ứng Scroll Reveal thanh lịch */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hiệu ứng chuyển màu nền Hero Section */
+    .hero-stage {
+      transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.65s ease;
+    }
+
+    /* Hiệu ứng chuyển ảnh sản phẩm tách nền trên Hero */
+    .hero-cutout-img {
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.38));
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-cutout-img.is-switching {
+      opacity: 0;
+      transform: scale(0.97) translateY(6px);
+    }
+
+    /* Hiệu ứng nghiêng nhẹ 3D cho thẻ sản phẩm khi di chuột */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .tilt-card:hover {
+      border-color: #B8860B;
+    }
+
+    /* Hoạ tiết đường viền truyền thống tinh tế */
+    .editorial-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, #B8860B 50%, transparent 100%);
+    }
+
+    /* Marquee logo khách hàng chạy vô hạn từ phải sang trái */
+    .customer-marquee-viewport {
+      overflow: hidden;
+      position: relative;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    }
+
+    .customer-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: customer-marquee-rtl 32s linear infinite;
+      will-change: transform;
+    }
+
+    .customer-marquee-viewport:hover .customer-marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes customer-marquee-rtl {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Slider Carousel Đánh giá khách hàng */
+    .testimonial-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* ==================== HỆ THỐNG 3 GIAO DIỆN NỀN (KHÔNG ÁP DỤNG CHO HERO SECTION) ==================== */
+    #themedSections {
+      position: relative;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    .theme-watermark-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      background-attachment: fixed;
+      transition: opacity 0.45s ease;
+    }
+
+    /* Style 1: Di Sản Trống Đồng & Mây Ngũ Sắc (#fcfaf6) */
+    #themedSections[data-theme="style-1"] {
+      background-color: #fcfaf6;
+    }
+
+    #themedSections[data-theme="style-1"] .theme-watermark-layer {
+      background-image: url('bg-style-1.jpg');
+      opacity: 0.20;
+    }
+
+    #themedSections[data-theme="style-1"] #phan-loai {
+      background-color: rgba(252, 250, 246, 0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    #themedSections[data-theme="style-1"] .bg-white:not(#phan-loai) {
+      background-color: rgba(255, 253, 249, 0.85);
+    }
+
+    #themedSections[data-theme="style-1"] .border-borderWarm {
+      border-color: #e5d5be;
+    }
+
+    /* Style 2: Xuân Đào Mai & Chim Én (#f9f7f4) */
+    #themedSections[data-theme="style-2"] {
+      background-color: #f9f7f4;
+    }
+
+    #themedSections[data-theme="style-2"] .theme-watermark-layer {
+      background-image: url('bg-style-2.jpg');
+      opacity: 0.22;
+    }
+
+    #themedSections[data-theme="style-2"] #phan-loai {
+      background-color: rgba(249, 247, 244, 0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    #themedSections[data-theme="style-2"] .bg-white:not(#phan-loai) {
+      background-color: rgba(255, 255, 255, 0.85);
+    }
+
+    #themedSections[data-theme="style-2"] .border-borderWarm {
+      border-color: #dfd7cd;
+    }
+
+    /* Style 3: Hoàng Gia Cát Tường — Dark Luxury (#0b1325 -> #0d1726 & Metallic Gold #c5a059) */
+    #themedSections[data-theme="style-3"] {
+      background: linear-gradient(180deg, #0b1325 0%, #0d1726 100%);
+      color: #f5f0e6;
+    }
+
+    #themedSections[data-theme="style-3"] .theme-watermark-layer {
+      background-image: url('bg-style-3.jpg');
+      opacity: 0.14;
+    }
+
+    #themedSections[data-theme="style-3"] #phan-loai {
+      background-color: rgba(11, 19, 37, 0.92) !important;
+      backdrop-filter: blur(12px);
+      border-color: rgba(197, 160, 89, 0.25) !important;
+    }
+
+    #themedSections[data-theme="style-3"] .bg-white:not(#phan-loai) {
+      background-color: rgba(17, 29, 54, 0.86) !important;
+    }
+
+    #themedSections[data-theme="style-3"] .bg-white\/90 {
+      background-color: rgba(11, 19, 37, 0.88) !important;
+      color: #f5f0e6 !important;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+    }
+
+    #themedSections[data-theme="style-3"] .bg-paper,
+    #themedSections[data-theme="style-3"] .bg-paper\/70 {
+      background-color: rgba(11, 19, 37, 0.78) !important;
+    }
+
+    #themedSections[data-theme="style-3"] .hover\:bg-paper\/60:hover {
+      background-color: rgba(24, 39, 71, 0.65) !important;
+    }
+
+    #themedSections[data-theme="style-3"] .border-borderWarm,
+    #themedSections[data-theme="style-3"] .border-borderWarm\/60 {
+      border-color: rgba(197, 160, 89, 0.24) !important;
+    }
+
+    #themedSections[data-theme="style-3"] .hover\:border-antiqueGold:hover,
+    #themedSections[data-theme="style-3"] .tilt-card:hover {
+      border-color: #c5a059 !important;
+    }
+
+    #themedSections[data-theme="style-3"] .text-ink {
+      color: #f5f0e6 !important;
+    }
+
+    #themedSections[data-theme="style-3"] .bg-antiqueGoldLight.text-ink {
+      color: #0b1325 !important;
+    }
+
+    #themedSections[data-theme="style-3"] .text-inkMuted,
+    #themedSections[data-theme="style-3"] .text-inkMuted\/80 {
+      color: #b5bfd3 !important;
+    }
+
+    #themedSections[data-theme="style-3"] .text-antiqueGold {
+      color: #c5a059 !important;
+    }
+
+    #themedSections[data-theme="style-3"] .text-vermilion {
+      color: #e5c168 !important;
+    }
+
+    #themedSections[data-theme="style-3"] .group:hover .group-hover\:text-vermilion {
+      color: #e5c168 !important;
+    }
+
+    #themedSections[data-theme="style-3"] .bg-vermilion\/10,
+    #themedSections[data-theme="style-3"] .bg-antiqueGold\/15 {
+      background-color: rgba(197, 160, 89, 0.16) !important;
+    }
+
+    #themedSections[data-theme="style-3"] .filter-btn.active {
+      background-color: #c5a059 !important;
+      border-color: #c5a059 !important;
+      color: #0b1325 !important;
+    }
+
+    #themedSections[data-theme="style-3"] input::placeholder,
+    #themedSections[data-theme="style-3"] textarea::placeholder {
+      color: rgba(181, 191, 211, 0.55) !important;
+    }
+
+    #themedSections[data-theme="style-3"] select option {
+      background-color: #111d36;
+      color: #f5f0e6;
+    }
+
+    #themedSections[data-theme="style-3"] #testimonialPrevBtn:hover,
+    #themedSections[data-theme="style-3"] #testimonialNextBtn:hover {
+      background-color: #c5a059 !important;
+      border-color: #c5a059 !important;
+      color: #0b1325 !important;
+    }
+
+    /* Nút chọn Theme ở Footer */
+    .theme-option-btn.is-active {
+      background-color: rgba(229, 193, 104, 0.18);
+      border-color: #e5c168;
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-vermilion selection:text-white">
+
+  <!-- ==================== 1. HEADER & ĐIỀU HƯỚNG ==================== -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-borderWarm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Thương hiệu -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div
+          class="w-10 h-10 rounded-[6px] bg-vermilion flex items-center justify-center text-antiqueGoldLight font-extrabold text-lg tracking-wider shadow-xs border border-antiqueGold/40 group-hover:bg-vermilionDark transition-colors">
+          TV
+        </div>
+        <div>
+          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-ink leading-none">
+            QUÀ TẶNG THỊNH VƯỢNG
+          </span>
+          <span class="block text-[11px] font-semibold uppercase tracking-[0.15em] text-antiqueGold">
+            SET Quà tặng cho Doanh nghiệp
+          </span>
+        </div>
+      </a>
+
+      <!-- Điều hướng nhanh -->
+      <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-semibold text-inkMuted">
+        <a href="#bo-suu-tap" class="hover:text-vermilion transition-colors whitespace-nowrap">Bộ sưu tập</a>
+        <a href="#phan-loai" class="hover:text-vermilion transition-colors whitespace-nowrap">Phân loại</a>
+        <a href="#ve-chung-toi" class="hover:text-vermilion transition-colors whitespace-nowrap">Về chúng tôi</a>
+        <a href="#khach-hang" class="hover:text-vermilion transition-colors whitespace-nowrap">Khách hàng</a>
+        <a href="#tin-tuc" class="hover:text-vermilion transition-colors whitespace-nowrap">Tin tức</a>
+        <a href="#faq" class="hover:text-vermilion transition-colors whitespace-nowrap">FAQ</a>
+        <a href="#tu-van-doanh-nghiep" class="hover:text-vermilion transition-colors whitespace-nowrap">Tư vấn B2B</a>
+      </nav>
+
+      <!-- Nút Tư vấn ngay -->
+      <div class="flex items-center gap-2">
+        <a href="#tu-van-doanh-nghiep"
+          class="px-4 py-2 rounded-[4px] bg-vermilion hover:bg-vermilionDark text-white text-xs sm:text-sm font-bold tracking-wide transition-colors shadow-xs inline-flex items-center gap-2">
+          <svg class="w-4 h-4 text-antiqueGoldLight" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+          </svg>
+          <span>Tư vấn ngay</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION SLIDER ĐỔI MÀU THEO SẢN PHẨM ==================== -->
+  <section id="heroSection"
+    class="hero-stage relative bg-[#8B1E24] text-paper overflow-hidden border-b border-antiqueGold/30">
+    <!-- Lưới nền trang trí nhẹ -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none"
+      style="background-image: radial-gradient(#E5C168 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- Cột trái: Thông tin mẫu hộp quà đang trình chiếu -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-black/25 border border-antiqueGoldLight/40 text-antiqueGoldLight text-xs font-extrabold uppercase tracking-[0.15em]">
+              <span class="w-1.5 h-1.5 rounded-full bg-antiqueGoldLight"></span>
+              <span id="heroSlideCounter">Mẫu 01 / 08</span>
+            </span>
+            <span id="heroComboBadge"
+              class="px-3 py-1 rounded-[4px] bg-white/10 text-white text-xs font-bold tracking-wider uppercase">
+              COMBO 3 - 104
+            </span>
+          </div>
+
+          <div>
+            <p id="heroCollectionLabel"
+              class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] text-antiqueGoldLight">
+              Bộ Sưu Tập Khổng Tước Minh
+            </p>
+            <h1 id="heroTitle"
+              class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15] text-white mt-1.5">
+              Khổng Tước Minh (mini)
+            </h1>
+          </div>
+
+          <div class="flex items-baseline gap-3">
+            <span id="heroPrice" class="text-2xl sm:text-3xl font-extrabold text-antiqueGoldLight">
+              580.000 VNĐ
+            </span>
+            <span id="heroJarSpec" class="text-xs font-semibold text-paper/80 px-2.5 py-1 rounded-[4px] bg-black/20">
+              3 Hũ Thiếc + Vang Đỏ
+            </span>
+          </div>
+
+          <p id="heroDesc" class="text-sm sm:text-base text-paper/85 leading-relaxed">
+            Hộp đỏ son họa tiết đôi chim Khổng Tước lam ngọc &amp; ánh kim, đi kèm túi xách đồng bộ sang trọng.
+          </p>
+
+          <!-- Danh sách tặng phẩm bên trong hộp hiện tại -->
+          <div class="p-4 rounded-[6px] bg-black/20 border border-white/15">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-antiqueGoldLight mb-2">
+              Thành phần tặng phẩm bên trong:
+            </div>
+            <ul id="heroItemsList"
+              class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-paper/90 font-semibold">
+              <!-- JS tự động cập nhật -->
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" id="heroOpenDetailBtn" onclick="openCurrentHeroDetail()"
+              class="px-5 py-3 rounded-[4px] bg-antiqueGoldLight hover:bg-white text-ink font-extrabold text-xs sm:text-sm tracking-wide transition-colors shadow-sm inline-flex items-center gap-2">
+              <span>Xem Chi Tiết Hộp Quà</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+
+            <a href="#bo-suu-tap"
+              class="px-5 py-3 rounded-[4px] bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs sm:text-sm tracking-wide transition-colors">
+              Xem Toàn Bộ 8 Mẫu
+            </a>
+          </div>
+        </div>
+
+        <!-- Cột phải: Khung trưng bày sản phẩm thực tế đã tách nền (Không 3D) -->
+        <div class="lg:col-span-7 flex flex-col items-center">
+          <div
+            class="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-[8px] bg-black/15 border border-white/15 flex items-center justify-center p-4 sm:p-8 overflow-hidden">
+            <!-- Ánh sáng hậu cảnh mềm tôn khối hộp quà -->
+            <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+
+            <!-- Hình ảnh sản phẩm đã tách nền -->
+            <img id="heroProductCutout" src="1wupukwotqqcuxl8mkmpiglf16tvqnyrcqxqed4hg6unihynlgutpk3rhpj032ldcub7.jpg"
+              alt="Khổng Tước Minh (mini)"
+              class="hero-cutout-img relative z-10 max-h-full w-auto object-contain select-none" />
+
+            <!-- Nút điều hướng Slide Trái / Phải -->
+            <button type="button" id="heroPrevBtn" aria-label="Mẫu trước"
+              class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-[6px] bg-black/35 hover:bg-black/60 text-white border border-white/20 flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button type="button" id="heroNextBtn" aria-label="Mẫu tiếp theo"
+              class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-[6px] bg-black/35 hover:bg-black/60 text-white border border-white/20 flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Thanh chọn nhanh 8 mẫu hộp quà bên dưới (Dạng hình ảnh thu nhỏ gọn gàng) -->
+          <div id="heroThumbnails" class="w-full mt-4 grid grid-cols-4 sm:grid-cols-8 gap-2">
+            <!-- JS tự động tạo 8 nút chọn nhanh bằng hình ảnh -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KHỐI NỘI DUNG ÁP DỤNG THEME (KHÔNG GỒM HERO) ==================== -->
+  <div id="themedSections" data-theme="style-1">
+    <div class="theme-watermark-layer" aria-hidden="true"></div>
+
+    <!-- ==================== 3. BỘ LỌC & TÌM KIẾM CATALOG ==================== -->
+    <section id="phan-loai"
+      class="bg-white border-b border-borderWarm sticky top-16 sm:top-20 z-30 shadow-[0_2px_10px_rgba(35,31,32,0.03)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+        <!-- Nhóm nút lọc theo Tên Bộ Sưu Tập -->
+        <div id="filterButtons" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar">
+          <button data-filter="all"
+            class="filter-btn active px-3.5 py-2 rounded-[4px] text-xs sm:text-sm font-bold whitespace-nowrap bg-vermilion text-white border border-vermilion transition-colors">
+            Tất cả (8)
+          </button>
+          <button data-filter="khong-tuoc-minh"
+            class="filter-btn px-3.5 py-2 rounded-[4px] text-xs sm:text-sm font-bold whitespace-nowrap bg-paper text-inkMuted hover:text-ink border border-borderWarm transition-colors">
+            Khổng Tước Minh
+          </button>
+          <button data-filter="loc-duong-phuc-truong"
+            class="filter-btn px-3.5 py-2 rounded-[4px] text-xs sm:text-sm font-bold whitespace-nowrap bg-paper text-inkMuted hover:text-ink border border-borderWarm transition-colors">
+            Lộc Dương Phúc Trường
+          </button>
+          <button data-filter="xuan-nhu-y"
+            class="filter-btn px-3.5 py-2 rounded-[4px] text-xs sm:text-sm font-bold whitespace-nowrap bg-paper text-inkMuted hover:text-ink border border-borderWarm transition-colors">
+            Xuân Như Ý
+          </button>
+          <button data-filter="tet-dac-loc"
+            class="filter-btn px-3.5 py-2 rounded-[4px] text-xs sm:text-sm font-bold whitespace-nowrap bg-paper text-inkMuted hover:text-ink border border-borderWarm transition-colors">
+            Tết Đắc Lộc
+          </button>
+          <button data-filter="khuc-xuan-ca"
+            class="filter-btn px-3.5 py-2 rounded-[4px] text-xs sm:text-sm font-bold whitespace-nowrap bg-paper text-inkMuted hover:text-ink border border-borderWarm transition-colors">
+            Khúc Xuân Ca
+          </button>
+          <button data-filter="xuan-hoa-ca"
+            class="filter-btn px-3.5 py-2 rounded-[4px] text-xs sm:text-sm font-bold whitespace-nowrap bg-paper text-inkMuted hover:text-ink border border-borderWarm transition-colors">
+            Xuân Hòa Ca
+          </button>
+        </div>
+
+        <!-- Ô tìm kiếm theo tên hoặc thành phần -->
+        <div class="relative w-full lg:w-72 shrink-0">
+          <input id="searchInput" type="text" placeholder="Tìm tên hộp, rượu mơ, vang, xoài..."
+            class="w-full pl-9 pr-8 py-2 rounded-[4px] bg-paper border border-borderWarm text-xs sm:text-sm text-ink placeholder:text-inkMuted/70 focus:outline-none focus:border-vermilion transition-colors" />
+          <svg class="w-4 h-4 text-inkMuted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none"
+            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <button id="clearSearchBtn" type="button" onclick="clearSearch()"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-inkMuted hover:text-ink text-xs font-bold">
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. DANH MỤC BỘ SƯU TẬP QUÀ TẾT ==================== -->
+  <main id="bo-suu-tap" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-20 sm:pb-24">
+
+    <!-- Tiêu đề phân khu -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 reveal-item">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.16em] text-antiqueGold">Danh Mục Trưng Bày</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">
+          8 Phiên Bản Hộp Quà Tết Độc Quyền
+        </h2>
+      </div>
+      <p id="resultCounter" class="text-xs sm:text-sm font-semibold text-inkMuted">
+        Hiển thị 8 / 8 hộp quà
+      </p>
+    </div>
+
+    <!-- Lưới Thẻ Sản Phẩm -->
+    <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <!-- Các thẻ sản phẩm được render tự động từ dữ liệu chuẩn -->
+    </div>
+
+    <!-- Thông báo khi không tìm thấy kết quả -->
+    <div id="emptyState" class="hidden py-16 text-center bg-white rounded-[8px] border border-borderWarm">
+      <p class="text-base font-bold text-ink">Không tìm thấy mẫu hộp quà phù hợp với từ khóa của bạn.</p>
+      <p class="text-xs sm:text-sm text-inkMuted mt-1">Vui lòng thử lại với từ khóa khác hoặc chọn lại bộ lọc.</p>
+      <button type="button" onclick="resetAllFilters()"
+        class="mt-4 px-4 py-2 rounded-[4px] bg-vermilion text-white text-xs font-bold hover:bg-vermilionDark transition-colors">
+        Xem Tất Cả 8 Mẫu Quà Tết
+      </button>
+    </div>
+
+    <!-- ==================== 5. SECTION GIỚI THIỆU VỀ DOANH NGHIỆP ==================== -->
+    <section id="ve-chung-toi" class="mt-20 pt-14 border-t border-borderWarm reveal-item">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+        <!-- Cột trái: Câu chuyện thương hiệu & Giá trị cốt lõi -->
+        <div class="lg:col-span-6 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.16em] text-antiqueGold">Về Chúng Tôi</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1 leading-tight">
+              Gìn Giữ Tinh Hoa Quà Biếu Việt Trong Từng Ấn Phẩm Xuân
+            </h2>
+          </div>
+
+          <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+            <strong class="text-ink">Tân Niên Như Ý</strong> là đơn vị chuyên thiết kế, chế tác bao bì hộp quà cao cấp
+            và tuyển chọn đặc sản biếu tặng dịp lễ Tết. Mỗi bộ sưu tập đều được đầu tư bài bản từ họa tiết mỹ thuật
+            truyền thống (Khổng Tước, Trúc Lâm, Lân Sư Rồng) đến quy chuẩn đóng gói khắt khe bên trong.
+          </p>
+
+          <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+            Chúng tôi đồng hành cùng hàng trăm doanh nghiệp và tổ chức trong việc truyền tải lời tri ân trân trọng nhất
+            tới đối tác, khách hàng và đội ngũ nhân sự thông qua những hộp quà chỉn chu, đồng bộ nhận diện thương hiệu.
+          </p>
+
+          <!-- 3 Chỉ số năng lực nổi bật -->
+          <div class="grid grid-cols-3 gap-4 pt-3">
+            <div class="p-4 rounded-[6px] bg-white border border-borderWarm">
+              <div class="text-xl sm:text-2xl font-extrabold text-vermilion">06+</div>
+              <div class="text-xs font-bold text-ink mt-1">Bộ sưu tập độc quyền</div>
+            </div>
+            <div class="p-4 rounded-[6px] bg-white border border-borderWarm">
+              <div class="text-xl sm:text-2xl font-extrabold text-vermilion">100%</div>
+              <div class="text-xs font-bold text-ink mt-1">Tặng phẩm chuẩn nguồn gốc</div>
+            </div>
+            <div class="p-4 rounded-[6px] bg-white border border-borderWarm">
+              <div class="text-xl sm:text-2xl font-extrabold text-vermilion">48h</div>
+              <div class="text-xs font-bold text-ink mt-1">Lên mẫu &amp; ép kim logo</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: 4 Tiêu chuẩn chất lượng -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-[6px] bg-white border border-borderWarm space-y-2.5">
+            <div class="w-9 h-9 rounded-[4px] bg-vermilion/10 text-vermilion flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <h3 class="text-base font-extrabold text-ink">Thiết Kế Mỹ Thuật Riêng</h3>
+            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
+              Vỏ hộp sử dụng giấy mỹ thuật định lượng cao, kỹ thuật ép kim, thúc nổi 3D sắc nét đi kèm túi xách đồng bộ
+              từng chủ đề.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-[6px] bg-white border border-borderWarm space-y-2.5">
+            <div class="w-9 h-9 rounded-[4px] bg-antiqueGold/15 text-antiqueGold flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-extrabold text-ink">Tuyển Chọn Tặng Phẩm</h3>
+            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
+              Kết hợp hài hòa giữa hạt dinh dưỡng, mứt trái cây sấy dẻo, trà Oolong, cà phê Gourmet cùng vang nhập khẩu
+              và rượu mơ truyền thống.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-[6px] bg-white border border-borderWarm space-y-2.5">
+            <div class="w-9 h-9 rounded-[4px] bg-vermilion/10 text-vermilion flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+            </div>
+            <h3 class="text-base font-extrabold text-ink">Cá Nhân Hóa Thương Hiệu</h3>
+            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
+              Hỗ trợ in ấn, ép kim logo doanh nghiệp lên nắp hộp, túi quà và thiết kế thiệp chúc mừng năm mới theo nhận
+              diện riêng.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-[6px] bg-white border border-borderWarm space-y-2.5">
+            <div class="w-9 h-9 rounded-[4px] bg-antiqueGold/15 text-antiqueGold flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </div>
+            <h3 class="text-base font-extrabold text-ink">Năng Lực Cung Ứng Lớn</h3>
+            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
+              Quy trình kiểm soát chất lượng nghiêm ngặt, đóng gói chống sốc tiêu chuẩn và giao hàng đúng tiến độ trên
+              toàn quốc.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5.5. SECTION LOGO KHÁCH HÀNG CỦA CHÚNG TÔI ==================== -->
+    <section id="khach-hang" class="mt-20 pt-14 border-t border-borderWarm reveal-item">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.16em] text-antiqueGold">Đối Tác Tin Cậy</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">
+            Logo Khách Hàng Của Chúng Tôi
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-inkMuted max-w-md">
+          Đồng hành cùng hơn <strong class="text-ink">350+ doanh nghiệp</strong>, ngân hàng và tổ chức trong các chiến
+          dịch tri ân đối tác &amp; nhân sự dịp Tết.
+        </p>
+      </div>
+
+      <div class="customer-marquee-viewport py-1">
+        <div class="customer-marquee-track">
+          <!-- Nhóm logo 1 -->
+          <div id="customerMarqueePrimary" class="flex items-stretch gap-4 pr-4">
+            <!-- Logo 1 -->
+            <div
+              class="w-56 sm:w-64 shrink-0 group bg-white rounded-[6px] border border-borderWarm hover:border-antiqueGold p-5 flex flex-col items-center justify-center text-center transition-all hover:shadow-xs">
+              <div class="flex items-center gap-2.5 text-inkMuted group-hover:text-vermilion transition-colors">
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+                  <rect x="2" y="2" width="32" height="32" rx="6" stroke="currentColor" stroke-width="2" />
+                  <path d="M10 24L18 10L26 24H10Z" fill="currentColor" fill-opacity="0.15" stroke="currentColor"
+                    stroke-width="2" stroke-linejoin="round" />
+                </svg>
+                <div class="text-left">
+                  <div class="text-sm font-extrabold tracking-tight text-ink leading-none">AN PHÚ</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-antiqueGold mt-0.5">Holdings</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logo 2 -->
+            <div
+              class="w-56 sm:w-64 shrink-0 group bg-white rounded-[6px] border border-borderWarm hover:border-antiqueGold p-5 flex flex-col items-center justify-center text-center transition-all hover:shadow-xs">
+              <div class="flex items-center gap-2.5 text-inkMuted group-hover:text-vermilion transition-colors">
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="2" />
+                  <path d="M11 18C11 14.134 14.134 11 18 11C21.866 11 25 14.134 25 18" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="18" cy="21" r="3" fill="currentColor" />
+                </svg>
+                <div class="text-left">
+                  <div class="text-sm font-extrabold tracking-tight text-ink leading-none">PHƯƠNG ĐÔNG</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-antiqueGold mt-0.5">Commercial Bank
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logo 3 -->
+            <div
+              class="w-56 sm:w-64 shrink-0 group bg-white rounded-[6px] border border-borderWarm hover:border-antiqueGold p-5 flex flex-col items-center justify-center text-center transition-all hover:shadow-xs">
+              <div class="flex items-center gap-2.5 text-inkMuted group-hover:text-vermilion transition-colors">
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+                  <path d="M6 26V12L18 6L30 12V26" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M13 26V17H23V26" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                </svg>
+                <div class="text-left">
+                  <div class="text-sm font-extrabold tracking-tight text-ink leading-none">HÒA BÌNH</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-antiqueGold mt-0.5">Construction</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logo 4 -->
+            <div
+              class="w-56 sm:w-64 shrink-0 group bg-white rounded-[6px] border border-borderWarm hover:border-antiqueGold p-5 flex flex-col items-center justify-center text-center transition-all hover:shadow-xs">
+              <div class="flex items-center gap-2.5 text-inkMuted group-hover:text-vermilion transition-colors">
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+                  <polygon points="18,4 31,11.5 31,24.5 18,32 5,24.5 5,11.5" stroke="currentColor" stroke-width="2"
+                    fill="currentColor" fill-opacity="0.1" />
+                  <path d="M13 18H23M18 13V23" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+                <div class="text-left">
+                  <div class="text-sm font-extrabold tracking-tight text-ink leading-none">SAO BẮC ĐẨU</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-antiqueGold mt-0.5">Tech Solutions
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logo 5 -->
+            <div
+              class="w-56 sm:w-64 shrink-0 group bg-white rounded-[6px] border border-borderWarm hover:border-antiqueGold p-5 flex flex-col items-center justify-center text-center transition-all hover:shadow-xs">
+              <div class="flex items-center gap-2.5 text-inkMuted group-hover:text-vermilion transition-colors">
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+                  <path d="M18 4L29 9V17C29 24.5 24.2 30.2 18 32C11.8 30.2 7 24.5 7 17V9L18 4Z" stroke="currentColor"
+                    stroke-width="2" fill="currentColor" fill-opacity="0.12" />
+                  <path d="M13.5 18.5L16.5 21.5L22.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+                <div class="text-left">
+                  <div class="text-sm font-extrabold tracking-tight text-ink leading-none">ĐẠI AN</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-antiqueGold mt-0.5">Insurance</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logo 6 -->
+            <div
+              class="w-56 sm:w-64 shrink-0 group bg-white rounded-[6px] border border-borderWarm hover:border-antiqueGold p-5 flex flex-col items-center justify-center text-center transition-all hover:shadow-xs">
+              <div class="flex items-center gap-2.5 text-inkMuted group-hover:text-vermilion transition-colors">
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+                  <rect x="4" y="10" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2" />
+                  <path d="M24 14H29L32 18V26H24V14Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                  <circle cx="11" cy="27" r="2.5" fill="currentColor" />
+                  <circle cx="27" cy="27" r="2.5" fill="currentColor" />
+                </svg>
+                <div class="text-left">
+                  <div class="text-sm font-extrabold tracking-tight text-ink leading-none">TÂN CẢNG</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-antiqueGold mt-0.5">Logistics</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logo 7 -->
+            <div
+              class="w-56 sm:w-64 shrink-0 group bg-white rounded-[6px] border border-borderWarm hover:border-antiqueGold p-5 flex flex-col items-center justify-center text-center transition-all hover:shadow-xs">
+              <div class="flex items-center gap-2.5 text-inkMuted group-hover:text-vermilion transition-colors">
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2" />
+                  <path d="M18 10V26M12 16C12 13 15 11 18 11C21 11 24 13 24 16C24 19 21 20 18 21C15 22 12 23 12 26"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <div class="text-left">
+                  <div class="text-sm font-extrabold tracking-tight text-ink leading-none">NAM LONG</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-antiqueGold mt-0.5">Real Estate</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logo 8 -->
+            <div
+              class="w-56 sm:w-64 shrink-0 group bg-white rounded-[6px] border border-borderWarm hover:border-antiqueGold p-5 flex flex-col items-center justify-center text-center transition-all hover:shadow-xs">
+              <div class="flex items-center gap-2.5 text-inkMuted group-hover:text-vermilion transition-colors">
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+                  <path d="M18 5C12.5 5 8 9.5 8 15C8 22 18 31 18 31C18 31 28 22 28 15C28 9.5 23.5 5 18 5Z"
+                    stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.1" />
+                  <circle cx="18" cy="15" r="3.5" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <div class="text-left">
+                  <div class="text-sm font-extrabold tracking-tight text-ink leading-none">TÂM BÌNH</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-antiqueGold mt-0.5">Pharma Group</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Nhóm logo 2 (nhân bản bởi JS để lặp vô hạn mượt mà) -->
+          <div id="customerMarqueeClone" class="flex items-stretch gap-4 pr-4" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5.6. SECTION ĐÁNH GIÁ CỦA KHÁCH HÀNG ==================== -->
+    <section id="danh-gia" class="mt-20 pt-14 border-t border-borderWarm reveal-item">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.16em] text-antiqueGold">Khách Hàng Nói Gì Về Chúng
+            Tôi</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">
+            Đánh Giá Từ Doanh Nghiệp Đối Tác
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+          <div
+            class="inline-flex items-center gap-3 px-4 py-2.5 rounded-[6px] bg-white border border-borderWarm star-info">
+            <div class="flex items-center gap-0.5 text-antiqueGold text-sm">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <div class="text-xs font-bold text-ink">
+              4.9 / 5.0 <span class="text-inkMuted font-semibold">• 180+ đơn hàng B2B</span>
+            </div>
+          </div>
+
+          <!-- Mũi tên điều hướng Carousel -->
+          <div class="inline-flex items-center gap-2">
+            <button type="button" id="testimonialPrevBtn" onclick="slideTestimonials(-1)" aria-label="Đánh giá trước"
+              class="w-10 h-10 rounded-[6px] bg-white border border-borderWarm hover:border-antiqueGold hover:bg-vermilion hover:text-white text-ink flex items-center justify-center transition-colors shadow-xs">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button type="button" id="testimonialNextBtn" onclick="slideTestimonials(1)" aria-label="Đánh giá tiếp theo"
+              class="w-10 h-10 rounded-[6px] bg-white border border-borderWarm hover:border-antiqueGold hover:bg-vermilion hover:text-white text-ink flex items-center justify-center transition-colors shadow-xs">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-hidden">
+        <div id="testimonialTrack" class="testimonial-track">
+          <!-- Đánh giá 1 -->
+          <article
+            class="testimonial-card w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 bg-white rounded-[8px] border border-borderWarm p-6 flex flex-col justify-between shadow-xs hover:border-antiqueGold transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-1 text-antiqueGold text-sm">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <span
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-[4px] bg-paper text-vermilion border border-borderWarm">
+                  250 hộp Xuân Hòa Ca
+                </span>
+              </div>
+              <p class="text-sm text-inkMuted leading-relaxed">
+                “Hộp quà <strong class="text-ink">Xuân Hòa Ca</strong> thiết kế rất sang trọng, ép kim logo ngân hàng
+                lên
+                nắp hộp sắc nét chỉ sau 2 ngày duyệt mẫu. Đối tác VIP phản hồi rất hài lòng về chất lượng bánh và trà
+                bên
+                trong.”
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-borderWarm flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-vermilion text-antiqueGoldLight font-extrabold text-xs flex items-center justify-center shrink-0">
+                MH
+              </div>
+              <div>
+                <div class="text-sm font-extrabold text-ink">Chị Nguyễn Minh Hằng</div>
+                <div class="text-xs font-semibold text-inkMuted">Trưởng phòng Hành chính — Ngân hàng Phương Đông</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Đánh giá 2 -->
+          <article
+            class="testimonial-card w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 bg-white rounded-[8px] border border-borderWarm p-6 flex flex-col justify-between shadow-xs hover:border-antiqueGold transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-1 text-antiqueGold text-sm">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <span
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-[4px] bg-paper text-vermilion border border-borderWarm">
+                  400 hộp Khổng Tước Minh
+                </span>
+              </div>
+              <p class="text-sm text-inkMuted leading-relaxed">
+                “Điểm cộng lớn nhất là quy trình làm việc B2B cực kỳ chuyên nghiệp: gửi hộp mẫu tận văn phòng, đóng gói
+                chống sốc cẩn thận và giao đúng hẹn tới 6 chi nhánh tỉnh cùng hóa đơn VAT đầy đủ.”
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-borderWarm flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-[#12413C] text-antiqueGoldLight font-extrabold text-xs flex items-center justify-center shrink-0">
+                QT
+              </div>
+              <div>
+                <div class="text-sm font-extrabold text-ink">Anh Trần Quốc Tuấn</div>
+                <div class="text-xs font-semibold text-inkMuted">Giám đốc Mua hàng — Tập đoàn An Phú</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Đánh giá 3 -->
+          <article
+            class="testimonial-card w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 bg-white rounded-[8px] border border-borderWarm p-6 flex flex-col justify-between shadow-xs hover:border-antiqueGold transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-1 text-antiqueGold text-sm">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <span
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-[4px] bg-paper text-vermilion border border-borderWarm">
+                  180 hộp Tết Đắc Lộc
+                </span>
+              </div>
+              <p class="text-sm text-inkMuted leading-relaxed">
+                “Với mức ngân sách dưới 500.000đ cho khối nhân sự, mẫu <strong class="text-ink">Tết Đắc Lộc
+                  (mini)</strong> vẫn giữ được sự chỉn chu, túi xách đồng bộ đẹp mắt và đặc sản sấy dẻo rất hợp khẩu vị
+                gia đình.”
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-borderWarm flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-[#17376E] text-antiqueGoldLight font-extrabold text-xs flex items-center justify-center shrink-0">
+                PL
+              </div>
+              <div>
+                <div class="text-sm font-extrabold text-ink">Chị Lê Phương Linh</div>
+                <div class="text-xs font-semibold text-inkMuted">Quản lý Nhân sự — Công nghệ Sao Bắc Đẩu</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Đánh giá 4 -->
+          <article
+            class="testimonial-card w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 bg-white rounded-[8px] border border-borderWarm p-6 flex flex-col justify-between shadow-xs hover:border-antiqueGold transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-1 text-antiqueGold text-sm">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <span
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-[4px] bg-paper text-vermilion border border-borderWarm">
+                  320 hộp Xuân Như Ý
+                </span>
+              </div>
+              <p class="text-sm text-inkMuted leading-relaxed">
+                “Tông xanh coban của <strong class="text-ink">Xuân Như Ý</strong> lên màu cực kỳ nổi bật khi đặt thiệp
+                chúc
+                Tết đồng bộ nhận diện công ty. Tiến độ sản xuất và giao hàng trước Tết đúng cam kết 100%.”
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-borderWarm flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-[#6B1D2F] text-antiqueGoldLight font-extrabold text-xs flex items-center justify-center shrink-0">
+                ĐK
+              </div>
+              <div>
+                <div class="text-sm font-extrabold text-ink">Anh Phạm Đức Khải</div>
+                <div class="text-xs font-semibold text-inkMuted">Phó Giám đốc — Hòa Bình Construction</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Đánh giá 5 -->
+          <article
+            class="testimonial-card w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 bg-white rounded-[8px] border border-borderWarm p-6 flex flex-col justify-between shadow-xs hover:border-antiqueGold transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-1 text-antiqueGold text-sm">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <span
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-[4px] bg-paper text-vermilion border border-borderWarm">
+                  150 hộp Lộc Dương
+                </span>
+              </div>
+              <p class="text-sm text-inkMuted leading-relaxed">
+                “Đội ngũ tư vấn rất nhiệt tình phối lại tặng phẩm theo ngân sách riêng của khối kinh doanh. Bao bì nắp
+                cắt
+                uốn lượn nhìn ngoài thực tế còn đẹp hơn hình catalog.”
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-borderWarm flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-[#27296D] text-antiqueGoldLight font-extrabold text-xs flex items-center justify-center shrink-0">
+                NT
+              </div>
+              <div>
+                <div class="text-sm font-extrabold text-ink">Chị Vũ Ngọc Thảo</div>
+                <div class="text-xs font-semibold text-inkMuted">Trưởng bộ phận Đối ngoại — Bảo hiểm Đại An</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Đánh giá 6 -->
+          <article
+            class="testimonial-card w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 bg-white rounded-[8px] border border-borderWarm p-6 flex flex-col justify-between shadow-xs hover:border-antiqueGold transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-1 text-antiqueGold text-sm">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <span
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-[4px] bg-paper text-vermilion border border-borderWarm">
+                  220 hộp Khúc Xuân Ca
+                </span>
+              </div>
+              <p class="text-sm text-inkMuted leading-relaxed">
+                “Đã đặt 3 mùa Tết liên tiếp tại Quà Tặng Thịnh Vượng. Hũ thiếc và rượu vang được chèn chống sốc kỹ,
+                không
+                một hộp nào bị móp méo khi vận chuyển đường dài.”
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-borderWarm flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-[#7C1A20] text-antiqueGoldLight font-extrabold text-xs flex items-center justify-center shrink-0">
+                HB
+              </div>
+              <div>
+                <div class="text-sm font-extrabold text-ink">Anh Hoàng Hải Bình</div>
+                <div class="text-xs font-semibold text-inkMuted">Giám đốc Điều hành — Bất động sản Nam Long</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5.7. SECTION TIN TỨC NỔI BẬT ==================== -->
+    <section id="tin-tuc" class="mt-20 pt-14 border-t border-borderWarm reveal-item">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.16em] text-antiqueGold">Cẩm Nang &amp; Sự Kiện</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">
+            Tin Tức Nổi Bật
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold text-inkMuted">
+          Kinh nghiệm chọn quà Tết doanh nghiệp &amp; xu hướng bao bì mỹ thuật
+        </p>
+      </div>
+
+      <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Bài viết 1 -->
+        <article onclick="openNewsModal('xu-huong-qua-tet-2026')"
+          class="bg-white rounded-[8px] border border-borderWarm hover:border-antiqueGold overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer">
+          <div>
+            <div class="relative aspect-[16/9] overflow-hidden border-b border-borderWarm bg-[#8B1E24]">
+              <svg viewBox="0 0 400 225" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="newsGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8B1E24" />
+                    <stop offset="100%" stop-color="#581015" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="225" fill="url(#newsGrad1)" />
+                <circle cx="320" cy="70" r="85" fill="#E5C168" fill-opacity="0.12" />
+                <circle cx="320" cy="70" r="55" fill="none" stroke="#E5C168" stroke-width="1" stroke-dasharray="4 3"
+                  stroke-opacity="0.5" />
+                <rect x="24" y="24" width="352" height="177" rx="4" fill="none" stroke="#E5C168" stroke-width="1"
+                  stroke-opacity="0.4" />
+                <text x="40" y="105" fill="#E5C168" font-family="Nunito Sans, sans-serif" font-size="12"
+                  font-weight="800" letter-spacing="2">XU HƯỚNG 2026</text>
+                <text x="40" y="138" fill="#FFFFFF" font-family="Nunito Sans, sans-serif" font-size="22"
+                  font-weight="800">Quà Tết Bản Sắc Việt</text>
+                <text x="40" y="164" fill="#FAF7F2" fill-opacity="0.8" font-family="Nunito Sans, sans-serif"
+                  font-size="12" font-weight="600">Mỹ thuật truyền thống &amp; Dấu ấn thương hiệu</text>
+              </svg>
+              <span
+                class="absolute top-3 left-3 px-2.5 py-1 rounded-[4px] bg-ink/80 text-antiqueGoldLight text-[11px] font-extrabold uppercase tracking-wider">
+                Xu Hướng
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-3 text-[11px] font-bold text-inkMuted mb-2">
+                <span>05/12/2026</span>
+                <span>•</span>
+                <span>4 phút đọc</span>
+              </div>
+              <h3
+                class="text-base sm:text-lg font-extrabold text-ink group-hover:text-vermilion transition-colors leading-snug">
+                Xu hướng quà Tết doanh nghiệp 2026: Tinh tế, bản sắc Việt và cá nhân hóa logo
+              </h3>
+              <p class="mt-2.5 text-xs sm:text-sm text-inkMuted line-clamp-3 leading-relaxed">
+                Thay vì các giỏ quà đại trà, doanh nghiệp đang ưu tiên hộp quà mỹ thuật mang họa tiết Khổng Tước, Trúc
+                Lâm kết hợp đặc sản vùng miền chuẩn nguồn gốc.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 py-3.5 bg-paper/70 border-t border-borderWarm flex items-center justify-between">
+            <span
+              class="text-xs font-extrabold text-vermilion inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+              Đọc bài viết
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </div>
+        </article>
+
+        <!-- Bài viết 2 -->
+        <article onclick="openNewsModal('bi-quyet-chon-qua-theo-ngan-sach')"
+          class="bg-white rounded-[8px] border border-borderWarm hover:border-antiqueGold overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer">
+          <div>
+            <div class="relative aspect-[16/9] overflow-hidden border-b border-borderWarm bg-[#12413C]">
+              <svg viewBox="0 0 400 225" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="newsGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#19544D" />
+                    <stop offset="100%" stop-color="#0E332F" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="225" fill="url(#newsGrad2)" />
+                <circle cx="315" cy="145" r="75" fill="#E5C168" fill-opacity="0.12" />
+                <rect x="24" y="24" width="352" height="177" rx="4" fill="none" stroke="#E5C168" stroke-width="1"
+                  stroke-opacity="0.4" />
+                <text x="40" y="105" fill="#E5C168" font-family="Nunito Sans, sans-serif" font-size="12"
+                  font-weight="800" letter-spacing="2">TƯ VẤN NGÂN SÁCH</text>
+                <text x="40" y="138" fill="#FFFFFF" font-family="Nunito Sans, sans-serif" font-size="22"
+                  font-weight="800">Tối Ưu Chi Phí B2B</text>
+                <text x="40" y="164" fill="#FAF7F2" fill-opacity="0.8" font-family="Nunito Sans, sans-serif"
+                  font-size="12" font-weight="600">Phân bổ từ 470.000đ đến 830.000đ / hộp</text>
+              </svg>
+              <span
+                class="absolute top-3 left-3 px-2.5 py-1 rounded-[4px] bg-ink/80 text-antiqueGoldLight text-[11px] font-extrabold uppercase tracking-wider">
+                Tư Vấn B2B
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-3 text-[11px] font-bold text-inkMuted mb-2">
+                <span>28/11/2026</span>
+                <span>•</span>
+                <span>5 phút đọc</span>
+              </div>
+              <h3
+                class="text-base sm:text-lg font-extrabold text-ink group-hover:text-vermilion transition-colors leading-snug">
+                Bí quyết phân bổ ngân sách quà Tết 470K – 830K cho từng nhóm đối tác &amp; nhân sự
+              </h3>
+              <p class="mt-2.5 text-xs sm:text-sm text-inkMuted line-clamp-3 leading-relaxed">
+                Hướng dẫn kết hợp linh hoạt giữa các dòng hộp mini (Tết Đắc Lộc, Khúc Xuân Ca) và dòng hộp đại cao cấp
+                (Xuân Như Ý, Xuân Hòa Ca) cho doanh nghiệp.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 py-3.5 bg-paper/70 border-t border-borderWarm flex items-center justify-between">
+            <span
+              class="text-xs font-extrabold text-vermilion inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+              Đọc bài viết
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </div>
+        </article>
+
+        <!-- Bài viết 3 -->
+        <article onclick="openNewsModal('quy-trinh-ep-kim-logo-48h')"
+          class="bg-white rounded-[8px] border border-borderWarm hover:border-antiqueGold overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer">
+          <div>
+            <div class="relative aspect-[16/9] overflow-hidden border-b border-borderWarm bg-[#17376E]">
+              <svg viewBox="0 0 400 225" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="newsGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1E468C" />
+                    <stop offset="100%" stop-color="#102854" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="225" fill="url(#newsGrad3)" />
+                <circle cx="300" cy="85" r="70" fill="#FBBF24" fill-opacity="0.14" />
+                <rect x="24" y="24" width="352" height="177" rx="4" fill="none" stroke="#FDE68A" stroke-width="1"
+                  stroke-opacity="0.4" />
+                <text x="40" y="105" fill="#FDE68A" font-family="Nunito Sans, sans-serif" font-size="12"
+                  font-weight="800" letter-spacing="2">CÁ NHÂN HÓA</text>
+                <text x="40" y="138" fill="#FFFFFF" font-family="Nunito Sans, sans-serif" font-size="22"
+                  font-weight="800">Ép Kim Logo 48 Giờ</text>
+                <text x="40" y="164" fill="#FAF7F2" fill-opacity="0.8" font-family="Nunito Sans, sans-serif"
+                  font-size="12" font-weight="600">Đồng bộ hộp, túi xách &amp; thiệp chúc Xuân</text>
+              </svg>
+              <span
+                class="absolute top-3 left-3 px-2.5 py-1 rounded-[4px] bg-ink/80 text-antiqueGoldLight text-[11px] font-extrabold uppercase tracking-wider">
+                Giải Pháp In Ấn
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-3 text-[11px] font-bold text-inkMuted mb-2">
+                <span>15/11/2026</span>
+                <span>•</span>
+                <span>3 phút đọc</span>
+              </div>
+              <h3
+                class="text-base sm:text-lg font-extrabold text-ink group-hover:text-vermilion transition-colors leading-snug">
+                Quy trình lên mockup &amp; ép kim logo doanh nghiệp chuẩn sắc nét chỉ trong 48 giờ
+              </h3>
+              <p class="mt-2.5 text-xs sm:text-sm text-inkMuted line-clamp-3 leading-relaxed">
+                Khám phá kỹ thuật ép kim nhũ vàng, thúc nổi logo trên giấy mỹ thuật định lượng cao giúp ấn phẩm quà Tết
+                ghi dấu ấn thương hiệu bền vững.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 py-3.5 bg-paper/70 border-t border-borderWarm flex items-center justify-between">
+            <span
+              class="text-xs font-extrabold text-vermilion inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+              Đọc bài viết
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SECTION TƯ VẤN ĐẶT HÀNG CHO DOANH NGHIỆP ==================== -->
+    <section id="tu-van-doanh-nghiep" class="mt-20 pt-14 border-t border-borderWarm reveal-item">
+      <div class="bg-white rounded-[8px] border border-borderWarm overflow-hidden shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+
+          <!-- Cột trái: Quy trình & Quyền lợi B2B -->
+          <div
+            class="lg:col-span-5 bg-vermilion text-paper p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+            <div class="relative z-10 space-y-5">
+              <span
+                class="inline-block px-3 py-1 rounded-[4px] bg-black/25 border border-antiqueGoldLight/40 text-antiqueGoldLight text-xs font-extrabold uppercase tracking-wider">
+                Dành Cho Khách Hàng Tổ Chức
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Tư Vấn Giải Pháp Quà Tết Doanh Nghiệp
+              </h2>
+              <p class="text-sm text-paper/85 leading-relaxed">
+                Đội ngũ chuyên viên phụ trách khách hàng doanh nghiệp sẵn sàng tư vấn phương án phối combo theo mức ngân
+                sách và gửi mẫu thực tế tận nơi.
+              </p>
+
+              <!-- Quy trình 3 bước -->
+              <div class="space-y-4 pt-2">
+                <div class="flex items-start gap-3">
+                  <span
+                    class="w-6 h-6 rounded-[4px] bg-antiqueGoldLight text-ink font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <div>
+                    <div class="text-sm font-bold text-white">Tiếp nhận nhu cầu &amp; Ngân sách</div>
+                    <p class="text-xs text-paper/75 mt-0.5">Đề xuất danh mục combo tối ưu theo số lượng và đối tượng
+                      nhận quà.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span
+                    class="w-6 h-6 rounded-[4px] bg-antiqueGoldLight text-ink font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <div>
+                    <div class="text-sm font-bold text-white">Dựng mockup logo &amp; Gửi hộp mẫu</div>
+                    <p class="text-xs text-paper/75 mt-0.5">Hỗ trợ duyệt mẫu thiết kế in ấn thương hiệu trước khi sản
+                      xuất hàng loạt.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span
+                    class="w-6 h-6 rounded-[4px] bg-antiqueGoldLight text-ink font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <div>
+                    <div class="text-sm font-bold text-white">Đóng gói &amp; Bàn giao đúng hẹn</div>
+                    <p class="text-xs text-paper/75 mt-0.5">Hỗ trợ xuất hóa đơn VAT đầy đủ và giao hàng đa điểm theo yêu
+                      cầu.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-8 pt-6 border-t border-white/15 space-y-1.5 text-xs text-paper/85">
+              <div>Hotline tư vấn B2B: <strong class="text-antiqueGoldLight text-sm">0900 888 686</strong></div>
+              <div>Email tiếp nhận báo giá: <strong class="text-white">b2b@tanniennhuy.vn</strong></div>
+            </div>
+          </div>
+
+          <!-- Cột phải: Biểu mẫu gửi yêu cầu tư vấn (Không thanh toán/bán lẻ) -->
+          <div class="lg:col-span-7 p-7 sm:p-10">
+            <h3 class="text-xl font-extrabold text-ink">Gửi Yêu Cầu Tư Vấn &amp; Nhận Báo Giá</h3>
+            <p class="text-xs sm:text-sm text-inkMuted mt-1">
+              Quý doanh nghiệp vui lòng để lại thông tin bên dưới, chuyên viên tư vấn sẽ liên hệ lại trong vòng 2 giờ
+              làm việc.
+            </p>
+
+            <form id="b2bConsultForm" onsubmit="handleConsultSubmit(event)" class="mt-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="consultName" class="block text-xs font-bold text-ink mb-1.5">Họ và tên người liên hệ <span
+                      class="text-vermilion">*</span></label>
+                  <input id="consultName" type="text" required placeholder="VD: Nguyễn Văn An"
+                    class="w-full px-3.5 py-2.5 rounded-[4px] bg-paper border border-borderWarm text-sm text-ink focus:outline-none focus:border-vermilion transition-colors" />
+                </div>
+                <div>
+                  <label for="consultPhone" class="block text-xs font-bold text-ink mb-1.5">Số điện thoại / Zalo <span
+                      class="text-vermilion">*</span></label>
+                  <input id="consultPhone" type="tel" required placeholder="VD: 0912 345 678"
+                    class="w-full px-3.5 py-2.5 rounded-[4px] bg-paper border border-borderWarm text-sm text-ink focus:outline-none focus:border-vermilion transition-colors" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="consultCompany" class="block text-xs font-bold text-ink mb-1.5">Tên Doanh nghiệp / Tổ
+                    chức</label>
+                  <input id="consultCompany" type="text" placeholder="VD: Công ty TNHH..."
+                    class="w-full px-3.5 py-2.5 rounded-[4px] bg-paper border border-borderWarm text-sm text-ink focus:outline-none focus:border-vermilion transition-colors" />
+                </div>
+                <div>
+                  <label for="consultQuantity" class="block text-xs font-bold text-ink mb-1.5">Số lượng dự kiến</label>
+                  <select id="consultQuantity"
+                    class="w-full px-3.5 py-2.5 rounded-[4px] bg-paper border border-borderWarm text-sm text-ink focus:outline-none focus:border-vermilion transition-colors">
+                    <option value="20 - 50 hộp">Từ 20 – 50 hộp quà</option>
+                    <option value="50 - 200 hộp" selected>Từ 50 – 200 hộp quà</option>
+                    <option value="200 - 500 hộp">Từ 200 – 500 hộp quà</option>
+                    <option value="Trên 500 hộp">Trên 500 hộp quà</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="consultCollection" class="block text-xs font-bold text-ink mb-1.5">Bộ sưu tập quan
+                  tâm</label>
+                <select id="consultCollection"
+                  class="w-full px-3.5 py-2.5 rounded-[4px] bg-paper border border-borderWarm text-sm text-ink focus:outline-none focus:border-vermilion transition-colors">
+                  <option value="Tư vấn tổng hợp nhiều mẫu">Tư vấn phối hợp nhiều mẫu theo ngân sách</option>
+                  <option value="Khổng Tước Minh (580.000 VNĐ)">Khổng Tước Minh (580.000 VNĐ)</option>
+                  <option value="Lộc Dương Phúc Trường (490.000 VNĐ)">Lộc Dương Phúc Trường (490.000 VNĐ)</option>
+                  <option value="Xuân Như Ý (740.000 VNĐ)">Xuân Như Ý (740.000 VNĐ)</option>
+                  <option value="Tết Đắc Lộc (470.000 - 750.000 VNĐ)">Tết Đắc Lộc (470.000 – 750.000 VNĐ)</option>
+                  <option value="Khúc Xuân Ca (480.000 - 640.000 VNĐ)">Khúc Xuân Ca (480.000 – 640.000 VNĐ)</option>
+                  <option value="Xuân Hòa Ca (830.000 VNĐ)">Xuân Hòa Ca (830.000 VNĐ)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="consultNote" class="block text-xs font-bold text-ink mb-1.5">Ghi chú thêm (In logo, thiệp
+                  chúc Tết, thời gian nhận hàng...)</label>
+                <textarea id="consultNote" rows="2" placeholder="Nhập yêu cầu chi tiết của doanh nghiệp..."
+                  class="w-full px-3.5 py-2 rounded-[4px] bg-paper border border-borderWarm text-sm text-ink focus:outline-none focus:border-vermilion transition-colors"></textarea>
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-4">
+                <button type="submit"
+                  class="px-6 py-3 rounded-[4px] bg-vermilion hover:bg-vermilionDark text-white text-sm font-extrabold tracking-wide transition-colors shadow-xs">
+                  Gửi Yêu Cầu Tư Vấn
+                </button>
+                <span class="text-xs text-inkMuted">Cam kết bảo mật thông tin doanh nghiệp</span>
+              </div>
+
+              <!-- Thông báo phản hồi ngay trên form -->
+              <div id="consultFeedback"
+                class="hidden p-4 rounded-[6px] bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold">
+                Cảm ơn quý doanh nghiệp đã gửi thông tin! Chuyên viên tư vấn Catalog Tân Niên Như Ý sẽ liên hệ lại qua
+                số điện thoại đăng ký trong thời gian sớm nhất.
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== 6.5. SECTION CÂU HỎI THƯỜNG GẶP (FAQ) ==================== -->
+    <section id="faq" class="mt-20 pt-14 border-t border-borderWarm reveal-item">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <!-- Cột trái: Tiêu đề & Hộp hỗ trợ nhanh -->
+        <div class="lg:col-span-4 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.16em] text-antiqueGold">Giải Đáp Thắc Mắc</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1 leading-tight">
+              Câu Hỏi Thường Gặp (FAQ)
+            </h2>
+            <p class="text-xs sm:text-sm text-inkMuted mt-3 leading-relaxed">
+              Tổng hợp các thông tin về số lượng đặt tối thiểu, thời gian ép kim logo, xuất hóa đơn VAT và giao hàng
+              doanh nghiệp.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-[8px] bg-white border border-borderWarm space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-vermilion">Cần giải đáp riêng?</div>
+            <p class="text-xs text-inkMuted leading-relaxed">
+              Liên hệ trực tiếp đội ngũ tư vấn B2B qua hotline <strong class="text-ink">0900 888 686</strong> hoặc gửi
+              yêu cầu nhận báo giá chi tiết.
+            </p>
+            <a href="#tu-van-doanh-nghiep"
+              class="inline-flex items-center gap-1.5 text-xs font-extrabold text-vermilion hover:text-vermilionDark transition-colors">
+              <span>Gửi yêu cầu tư vấn ngay</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cột phải: Danh sách Accordion FAQ -->
+        <div class="lg:col-span-8 space-y-3">
+          <!-- FAQ 1 -->
+          <div class="faq-item bg-white rounded-[6px] border border-borderWarm overflow-hidden transition-colors">
+            <button type="button" onclick="toggleFaq(this)" aria-expanded="true"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-paper/60 transition-colors">
+              <span class="text-sm sm:text-base font-extrabold text-ink">
+                1. Số lượng đặt hàng tối thiểu cho doanh nghiệp là bao nhiêu?
+              </span>
+              <svg class="faq-chevron w-5 h-5 text-vermilion shrink-0 transition-transform duration-200 rotate-180"
+                fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div
+              class="faq-answer px-5 pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-borderWarm/60 pt-3">
+              Từ <strong class="text-ink">20 hộp quà trở lên</strong>, quý doanh nghiệp đã được áp dụng chính sách chiết
+              khấu B2B theo bậc số lượng và hỗ trợ thiết kế thiệp chúc mừng năm mới miễn phí. Với đơn hàng từ 50 hộp trở
+              lên, chúng tôi hỗ trợ ép kim logo trực tiếp lên nắp hộp và túi xách.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item bg-white rounded-[6px] border border-borderWarm overflow-hidden transition-colors">
+            <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-paper/60 transition-colors">
+              <span class="text-sm sm:text-base font-extrabold text-ink">
+                2. Thời gian lên mockup và ép kim logo mất bao lâu?
+              </span>
+              <svg class="faq-chevron w-5 h-5 text-inkMuted shrink-0 transition-transform duration-200" fill="none"
+                stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div
+              class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-borderWarm/60 pt-3">
+              Ngay sau khi tiếp nhận file logo vector (AI, PDF hoặc EPS), đội ngũ thiết kế sẽ dựng mockup và hoàn thiện
+              hộp mẫu thực tế trong vòng <strong class="text-ink">48 giờ làm việc</strong> để doanh nghiệp duyệt trước
+              khi sản xuất hàng loạt.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item bg-white rounded-[6px] border border-borderWarm overflow-hidden transition-colors">
+            <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-paper/60 transition-colors">
+              <span class="text-sm sm:text-base font-extrabold text-ink">
+                3. Doanh nghiệp có thể tùy chỉnh tặng phẩm bên trong hộp không?
+              </span>
+              <svg class="faq-chevron w-5 h-5 text-inkMuted shrink-0 transition-transform duration-200" fill="none"
+                stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div
+              class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-borderWarm/60 pt-3">
+              Có. Ngoài 8 cấu hình combo tiêu chuẩn, chuyên viên phụ trách B2B sẽ tư vấn phối hợp lại thành phần bên
+              trong (hũ thiếc/hũ nhựa đặc sản, trà Oolong, cà phê Gourmet, vang đỏ Molino hoặc rượu mơ Bách Hương Phú
+              Quý) sao cho khớp nhất với mức ngân sách của từng đơn vị.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item bg-white rounded-[6px] border border-borderWarm overflow-hidden transition-colors">
+            <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-paper/60 transition-colors">
+              <span class="text-sm sm:text-base font-extrabold text-ink">
+                4. Có hỗ trợ xuất hóa đơn VAT và hợp đồng kinh tế đầy đủ không?
+              </span>
+              <svg class="faq-chevron w-5 h-5 text-inkMuted shrink-0 transition-transform duration-200" fill="none"
+                stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div
+              class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-borderWarm/60 pt-3">
+              100% đơn hàng doanh nghiệp đều có hợp đồng kinh tế rõ ràng về tiến độ, quy cách đóng gói, biên bản nghiệm
+              thu bàn giao và xuất hóa đơn giá trị gia tăng (VAT) điện tử hợp lệ theo quy định.
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item bg-white rounded-[6px] border border-borderWarm overflow-hidden transition-colors">
+            <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-paper/60 transition-colors">
+              <span class="text-sm sm:text-base font-extrabold text-ink">
+                5. Chính sách giao hàng đa điểm &amp; bảo vệ chống sốc như thế nào?
+              </span>
+              <svg class="faq-chevron w-5 h-5 text-inkMuted shrink-0 transition-transform duration-200" fill="none"
+                stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div
+              class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-borderWarm/60 pt-3">
+              Chúng tôi hỗ trợ giao hàng đa điểm tới nhiều chi nhánh, văn phòng hoặc danh sách đối tác trên toàn quốc.
+              Mỗi hộp quà được đặt trong thùng carton 5 lớp kèm vách ngăn và mút chống sốc chuyên dụng để bảo vệ tuyệt
+              đối chai thủy tinh và bề mặt giấy mỹ thuật.
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item bg-white rounded-[6px] border border-borderWarm overflow-hidden transition-colors">
+            <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-paper/60 transition-colors">
+              <span class="text-sm sm:text-base font-extrabold text-ink">
+                6. Nên đặt hàng trước Tết bao lâu để đảm bảo đủ mẫu mã đẹp nhất?
+              </span>
+              <svg class="faq-chevron w-5 h-5 text-inkMuted shrink-0 transition-transform duration-200" fill="none"
+                stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div
+              class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-borderWarm/60 pt-3">
+              Doanh nghiệp nên chốt phương án trước Tết từ <strong class="text-ink">3 – 4 tuần</strong> để giữ sẵn số
+              lượng vỏ hộp mỹ thuật độc quyền (đặc biệt các mẫu cao cấp như Xuân Hòa Ca, Xuân Như Ý) và chủ động lịch
+              giao nhận trước cao điểm vận chuyển cuối năm.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+  </div>
+
+  <!-- ==================== 7. FOOTER CATALOG ==================== -->
+  <footer class="bg-ink text-paper/80 border-t border-antiqueGold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start py-16">
+        <div>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-[4px] bg-vermilion flex items-center justify-center text-antiqueGoldLight font-extrabold text-base border border-antiqueGold/40">
+              TN
+            </div>
+            <span class="text-lg font-extrabold text-white tracking-tight">QUÀ TẶNG THỊNH VƯỢNG</span>
+          </div>
+          <p class="text-xs sm:text-sm text-paper/65 mt-3 leading-relaxed">
+            Ấn phẩm Catalog trưng bày bộ sưu tập Quà Tặng Tết. Mức giá niêm yết mang tính chất tham khảo cho từng cấu
+            hình hộp và túi quà đi kèm.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-[0.15em] text-antiqueGoldLight mb-3">
+            Danh Mục Bộ Sưu Tập
+          </h4>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-paper/75">
+            <li>• Khổng Tước Minh &amp; Lộc Dương Phúc Trường</li>
+            <li>• Xuân Như Ý &amp; Xuân Hòa Ca</li>
+            <li>• Tết Đắc Lộc (Phiên bản Mini &amp; Cỡ Lớn)</li>
+            <li>• Khúc Xuân Ca (Combo 1 &amp; Combo 3)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-[0.15em] text-antiqueGoldLight mb-3">
+            Ghi Chú Quy Cách
+          </h4>
+          <p class="text-xs sm:text-sm text-paper/75 leading-relaxed">
+            Tất cả mẫu hộp đều đi kèm túi xách giấy mỹ thuật đồng bộ họa tiết. Hỗ trợ tư vấn phối hợp tặng phẩm theo
+            ngân sách riêng của từng doanh nghiệp.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bộ chuyển đổi 3 giao diện nền (Theme Switcher) -->
+      <div class="py-4 px-4 sm:px-5 rounded-[8px] bg-white/5 border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="cycleSiteTheme()" title="Nhấn để chuyển nhanh giao diện kế tiếp"
+            class="w-9 h-9 rounded-[6px] bg-antiqueGold/20 hover:bg-antiqueGold/35 border border-antiqueGoldLight/40 text-antiqueGoldLight flex items-center justify-center shrink-0 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+            </svg>
+          </button>
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-antiqueGoldLight">
+              Giao diện nền Website (Không đổi Hero)
+            </div>
+            <p id="activeThemeLabel" class="text-xs text-paper/70 mt-0.5">
+              Đang dùng: Style 1 — Di Sản Trống Đồng &amp; Mây Ngũ Sắc
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Chọn giao diện nền">
+          <button type="button" data-theme-btn="style-1" onclick="setSiteTheme('style-1')"
+            class="theme-option-btn is-active px-3 py-2 rounded-[6px] border border-white/15 bg-white/5 hover:border-antiqueGoldLight/60 text-paper/80 text-xs font-bold inline-flex items-center gap-2 transition-all">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#fcfaf6] border border-[#c8b28e] shrink-0"></span>
+            <span>Style 1 • Di Sản</span>
+          </button>
+
+          <button type="button" data-theme-btn="style-2" onclick="setSiteTheme('style-2')"
+            class="theme-option-btn px-3 py-2 rounded-[6px] border border-white/15 bg-white/5 hover:border-antiqueGoldLight/60 text-paper/80 text-xs font-bold inline-flex items-center gap-2 transition-all">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#f9f7f4] border border-[#d6c7b2] shrink-0"></span>
+            <span>Style 2 • Xuân Đào Mai</span>
+          </button>
+
+          <button type="button" data-theme-btn="style-3" onclick="setSiteTheme('style-3')"
+            class="theme-option-btn px-3 py-2 rounded-[6px] border border-white/15 bg-white/5 hover:border-antiqueGoldLight/60 text-paper/80 text-xs font-bold inline-flex items-center gap-2 transition-all">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#0b1325] border border-[#c5a059] shrink-0"></span>
+            <span>Style 3 • Hoàng Gia (Dark)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="editorial-divider my-5 opacity-40"></div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-paper/55 pb-6">
+        <p>Copyright © 2026 Toàn bộ bản quyền thuộc sở hữu bởi <strong>Quà Tặng Thịnh Vượng</strong>.</p>
+        <p>Thiết kế bởi Mirava.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 8. MODAL XEM CHI TIẾT TỪNG HỘP QUÀ • ==================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/70 backdrop-blur-xs">
+    <div id="detailModalBox"
+      class="bg-paper w-full max-w-2xl rounded-[8px] border border-borderWarm shadow-2xl overflow-hidden transform transition-all max-h-[90vh] flex flex-col">
+      <!-- Header Modal -->
+      <div class="px-6 py-4 bg-white border-b border-borderWarm flex items-center justify-between">
+        <div>
+          <span id="modalComboCode"
+            class="text-xs font-extrabold uppercase tracking-wider text-antiqueGold">COMBO</span>
+          <h3 id="modalTitle" class="text-xl font-extrabold text-ink">Tên Hộp Quà</h3>
+        </div>
+        <button type="button" onclick="closeDetailModal()"
+          class="w-9 h-9 rounded-[4px] bg-paper hover:bg-vermilion hover:text-white text-ink flex items-center justify-center transition-colors font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- Nội dung Modal -->
+      <div class="p-6 overflow-y-auto space-y-6">
+        <div
+          class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center bg-white p-4 rounded-[6px] border border-borderWarm">
+          <div id="modalArtwork"
+            class="sm:col-span-5 aspect-[4/3] rounded-[4px] overflow-hidden border border-borderWarm">
+            <!-- SVG hộp quà tương ứng -->
+          </div>
+          <div class="sm:col-span-7 space-y-2.5">
+            <div class="inline-block px-2.5 py-1 rounded-[4px] bg-vermilion/10 text-vermilion text-xs font-extrabold">
+              Giá tham khảo catalog
+            </div>
+            <div id="modalPrice" class="text-2xl sm:text-3xl font-extrabold text-vermilion">
+              0 VNĐ
+            </div>
+            <p id="modalDesignDesc" class="text-xs sm:text-sm text-inkMuted leading-relaxed">
+              Mô tả thiết kế vỏ hộp.
+            </p>
+            <div class="pt-1 flex flex-wrap gap-2 text-xs font-semibold text-ink">
+              <span id="modalBadgeCount" class="px-2.5 py-1 rounded-[4px] bg-paper border border-borderWarm"></span>
+              <span id="modalBadgeJar" class="px-2.5 py-1 rounded-[4px] bg-paper border border-borderWarm"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danh sách thành phần chi tiết -->
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-inkMuted mb-3">
+            Danh Mục Tặng Phẩm Chi Tiết Bên Trong Hộp
+          </h4>
+          <ul id="modalItemList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- JS render danh sách -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="px-6 py-3.5 bg-white border-t border-borderWarm flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="modalCopyBtn" onclick="copyComboSpec()"
+          class="px-4 py-2 rounded-[4px] bg-paper hover:bg-paperAlt text-ink border border-borderWarm text-xs font-bold transition-colors inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-antiqueGold" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span id="modalCopyText">Sao chép thông tin combo</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <a href="#tu-van-doanh-nghiep" onclick="closeDetailModal()"
+            class="px-4 py-2 rounded-[4px] bg-paper hover:bg-paperAlt text-vermilion border border-vermilion/30 text-xs font-bold transition-colors">
+            Nhận tư vấn mẫu này
+          </a>
+          <button type="button" onclick="closeDetailModal()"
+            class="px-5 py-2 rounded-[4px] bg-vermilion hover:bg-vermilionDark text-white text-xs font-bold transition-colors">
+            Đóng lại
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8.5. MODAL ĐỌC TIN TỨC NỔI BẬT ==================== -->
+  <div id="newsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/70 backdrop-blur-xs">
+    <div
+      class="bg-paper w-full max-w-2xl rounded-[8px] border border-borderWarm shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-white border-b border-borderWarm flex items-center justify-between gap-4">
+        <div>
+          <span id="newsModalMeta" class="text-xs font-extrabold uppercase tracking-wider text-antiqueGold">TIN
+            TỨC</span>
+          <h3 id="newsModalTitle" class="text-lg sm:text-xl font-extrabold text-ink mt-0.5 leading-snug">Tiêu đề bài
+            viết</h3>
+        </div>
+        <button type="button" onclick="closeNewsModal()"
+          class="w-9 h-9 rounded-[4px] bg-paper hover:bg-vermilion hover:text-white text-ink flex items-center justify-center transition-colors font-bold shrink-0">
+          ✕
+        </button>
+      </div>
+      <div id="newsModalBody" class="p-6 overflow-y-auto space-y-4 text-sm text-inkMuted leading-relaxed">
+        <!-- Nội dung bài viết -->
+      </div>
+      <div class="px-6 py-3.5 bg-white border-t border-borderWarm flex items-center justify-between gap-3">
+        <a href="#tu-van-doanh-nghiep" onclick="closeNewsModal()"
+          class="px-4 py-2 rounded-[4px] bg-paper hover:bg-paperAlt text-vermilion border border-vermilion/30 text-xs font-bold transition-colors">
+          Liên hệ tư vấn ngay
+        </a>
+        <button type="button" onclick="closeNewsModal()"
+          class="px-5 py-2 rounded-[4px] bg-vermilion hover:bg-vermilionDark text-white text-xs font-bold transition-colors">
+          Đóng lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 9. JAVASCRIPT DỮ LIỆU & TƯƠNG TÁC ==================== -->
+  <script>
+    /**
+     * Dữ liệu chuẩn xác của 8 gói quà Tết từ danh sách hình ảnh catalog
+     */
+    const GIFT_CATALOG = [
+      {
+        id: 'khong-tuoc-minh',
+        collectionKey: 'khong-tuoc-minh',
+        collectionName: 'Khổng Tước Minh',
+        name: 'Khổng Tước Minh (mini)',
+        shortName: 'Khổng Tước Minh',
+        comboCode: 'COMBO 3 - 104',
+        price: 580000,
+        priceFormatted: '580.000 VNĐ',
+        heroBg: '#8B1E24',
+        accentColor: '#3B82F6',
+        theme: 'peacock-red',
+        imageUrl: '1wupukwotqqcuxl8mkmpiglf16tvqnyrcqxqed4hg6unihynlgutpk3rhpj032ldcub7.jpg',
+        itemCount: 4,
+        jarSpec: '3 Hũ Thiếc + Vang Đỏ',
+        designDesc: 'Hộp đỏ son họa tiết đôi chim Khổng Tước lam ngọc & ánh kim, đi kèm túi xách đồng bộ sang trọng.',
+        items: [
+          'Sợi Gà Sấy Lá Chanh Hũ Thiếc 100g',
+          'Đậu Hà Lan Tỏi Ớt Hũ Thiếc 150g',
+          'Mứt Gừng Sấy Dẻo Hũ Thiếc 100g',
+          'Rượu Vang Đỏ Molino'
+        ]
+      },
+      {
+        id: 'loc-duong-phuc-truong',
+        collectionKey: 'loc-duong-phuc-truong',
+        collectionName: 'Lộc Dương Phúc Trường',
+        name: 'Lộc Dương Phúc Trường (mini)',
+        shortName: 'Lộc Dương Phúc Trường',
+        comboCode: 'COMBO 1 - 106',
+        price: 490000,
+        priceFormatted: '490.000 VNĐ',
+        heroBg: '#12413C',
+        accentColor: '#D4AF37',
+        theme: 'emerald-goat',
+        imageUrl: '1wupukwotqqdvofdr1cwa6zzyo8g3v8mr305qky213q07stohtfiawesfhrjtzxm3ex3.jpg',
+        itemCount: 4,
+        jarSpec: '3 Hũ Nhựa + Rượu Mơ',
+        designDesc: 'Thiết kế nắp cắt uốn lượn nghệ thuật tông xanh cổ vịt trầm, ép kim hình tượng song dương và trúc lâm.',
+        items: [
+          'Mứt Gừng Sấy Dẻo Hũ Nhựa 100g',
+          'Đậu Hà Lan Tỏi Ớt Hũ Nhựa 150g',
+          'Hồng Táo Tân Cương Sấy Dẻo Hũ Nhựa 100g',
+          'Rượu mơ Bách Hương Phú Quý'
+        ]
+      },
+      {
+        id: 'xuan-nhu-y',
+        collectionKey: 'xuan-nhu-y',
+        collectionName: 'Xuân Như Ý',
+        name: 'Xuân Như Ý',
+        shortName: 'Xuân Như Ý',
+        comboCode: 'COMBO 1 - 171',
+        price: 740000,
+        priceFormatted: '740.000 VNĐ',
+        heroBg: '#17376E',
+        accentColor: '#F59E0B',
+        theme: 'cobalt-spring',
+        imageUrl: '1wupukwotqqdvoq47cojwahj3jgdwulmeqssnwldrkxazkrfeywv2ytof6lhawou0js8.jpg',
+        itemCount: 7,
+        jarSpec: '3 Hũ + 3 Hộp + Rượu Mơ',
+        designDesc: 'Hộp cỡ lớn sắc xanh coban hoàng gia rực rỡ sắc hoa xuân và linh vật cát tường, khay chia 7 ngăn đầy đặn.',
+        items: [
+          'Mứt Gừng Sấy Dẻo Hũ Nhựa 100g',
+          'Hồng Táo Tân Cương Sấy Dẻo Hũ Nhựa 100g',
+          'Đậu Hà Lan Tỏi Ớt Hũ Nhựa 150g',
+          'Cà Phê Hoà Tan 3in1 Gourmet',
+          'Oolong Tea',
+          'Xoài Cao Nguyên Sấy Dẻo',
+          'Rượu Mơ Bách Hương Phú Quý'
+        ]
+      },
+      {
+        id: 'tet-dac-loc-mini',
+        collectionKey: 'tet-dac-loc',
+        collectionName: 'Tết Đắc Lộc',
+        name: 'Tết Đắc Lộc (mini)',
+        shortName: 'Tết Đắc Lộc (mini)',
+        comboCode: 'COMBO 1 - 106',
+        price: 470000,
+        priceFormatted: '470.000 VNĐ',
+        heroBg: '#7C1A20',
+        accentColor: '#E5C168',
+        theme: 'crimson-relief',
+        imageUrl: '1wupukwotqqfmfuzsu14zdlfmsamlxz88u2zv30kzslqlym5pf07rigcfm7jcvltc444.jpg',
+        itemCount: 4,
+        jarSpec: '3 Hũ Nhựa + Rượu Mơ',
+        designDesc: 'Vỏ hộp đỏ thẫm dập nổi họa tiết sóng mây và linh vật ánh kim tinh xảo, tối ưu ngân sách biếu tặng.',
+        items: [
+          'Mứt Gừng Sấy Dẻo Hũ Nhựa 100g',
+          'Đậu Hà Lan Tỏi Ớt Hũ Nhựa 150g',
+          'Hồng Táo Tân Cương Sấy Dẻo Hũ Nhựa 100g',
+          'Rượu Mơ Bách Hương Phú Quý'
+        ]
+      },
+      {
+        id: 'khuc-xuan-ca-combo1',
+        collectionKey: 'khuc-xuan-ca',
+        collectionName: 'Khúc Xuân Ca',
+        name: 'Khúc Xuân Ca (mini) — Combo 1',
+        shortName: 'Khúc Xuân Ca (C1)',
+        comboCode: 'COMBO 1 - 106',
+        price: 480000,
+        priceFormatted: '480.000 VNĐ',
+        heroBg: '#27296D',
+        accentColor: '#EC4899',
+        theme: 'festive-lion',
+        imageUrl: '1wupukwotqqfmfuzsu14zdmziuzzkyidaub05uvwxhvawonvdztwacfvq81tw0bicwa6.jpg',
+        itemCount: 4,
+        jarSpec: '3 Hũ Nhựa + Rượu Mơ',
+        designDesc: 'Họa tiết lễ hội rộn ràng với lân sư rồng, đèn lồng và lầu son trên nền xanh tím đương đại.',
+        items: [
+          'Mứt Gừng Sấy Dẻo Hũ Nhựa 100g',
+          'Đậu Hà Lan Tỏi Ớt Hũ Nhựa 150g',
+          'Hồng Táo Tân Cương Sấy Dẻo Hũ Nhựa 100g',
+          'Rượu Mơ Bách Hương Phú Quý'
+        ]
+      },
+      {
+        id: 'xuan-hoa-ca',
+        collectionKey: 'xuan-hoa-ca',
+        collectionName: 'Xuân Hòa Ca',
+        name: 'Xuân Hòa Ca',
+        shortName: 'Xuân Hòa Ca',
+        comboCode: 'COMBO 3 - 172',
+        price: 830000,
+        priceFormatted: '830.000 VNĐ',
+        heroBg: '#6B1D2F',
+        accentColor: '#93C5FD',
+        theme: 'burgundy-floral',
+        imageUrl: '1wupukwotqqfmfuzsu14zdnfdrhufq8xqf6kag9excmre6mawqiaizb7ionzycdirpz9.jpg',
+        itemCount: 8,
+        jarSpec: '6 Hũ + Bánh Thiếc + Socola',
+        designDesc: 'Phiên bản cao cấp nhất bộ sưu tập với 8 tặng phẩm phong phú, khung viền chàm cổ điển bao quanh nền đỏ rượu vang.',
+        items: [
+          'Bánh hỗn hợp Goody Classic hộp thiếc 147g',
+          'Socola hỗn hợp Nurello hiệu Lale',
+          'Đậu Hà Lan Tỏi Ớt Hũ Nhựa 150g',
+          'Ô Mai Mận Xào Hũ Nhựa 150g',
+          'Xoài Sấy Dẻo Nguyên Vị Hũ Nhựa 150g',
+          'Hồng Táo Tân Cương Sấy Dẻo Hũ Nhựa 100g',
+          'Mứt Gừng Sấy Dẻo Hũ Nhựa 100g',
+          'Sợi Gà Sấy Lá Chanh Hũ Nhựa'
+        ]
+      },
+      {
+        id: 'khuc-xuan-ca-combo3',
+        collectionKey: 'khuc-xuan-ca',
+        collectionName: 'Khúc Xuân Ca',
+        name: 'Khúc Xuân Ca (mini) — Combo 3',
+        shortName: 'Khúc Xuân Ca (C3)',
+        comboCode: 'COMBO 3 - 104',
+        price: 640000,
+        priceFormatted: '640.000 VNĐ',
+        heroBg: '#1F2A5C',
+        accentColor: '#F472B6',
+        theme: 'festive-lion',
+        imageUrl: '1wupukwotqqgn6puxarbr41uw7tge3xzrjfbb7l1eoe53kjsvnrxuy64wd581ctprjm2.jpg',
+        itemCount: 4,
+        jarSpec: '3 Hũ Thiếc + Vang Đỏ',
+        designDesc: 'Vỏ hộp Khúc Xuân Ca nâng cấp cấu hình bên trong với 3 hũ thiếc cao cấp và chai rượu vang đỏ Molino.',
+        items: [
+          'Sợi Gà Sấy Lá Chanh Hũ Thiếc 100g',
+          'Đậu Hà Lan Tỏi Ớt Hũ Thiếc 150g',
+          'Mứt Gừng Sấy Dẻo Hũ Thiếc 100g',
+          'Rượu Vang Đỏ Molino'
+        ]
+      },
+      {
+        id: 'tet-dac-loc-large',
+        collectionKey: 'tet-dac-loc',
+        collectionName: 'Tết Đắc Lộc',
+        name: 'Tết Đắc Lộc (Bản Lớn)',
+        shortName: 'Tết Đắc Lộc (Lớn)',
+        comboCode: 'COMBO 2 - 171',
+        price: 750000,
+        priceFormatted: '750.000 VNĐ',
+        heroBg: '#8A1C22',
+        accentColor: '#FBBF24',
+        theme: 'crimson-relief',
+        imageUrl: '1wupukwotqqcuxl8mkmpigme3sv761awyapwilj8wdqkynqyl1mvjbyen4itlzseidh10.jpg',
+        itemCount: 7,
+        jarSpec: '3 Hũ + 3 Hộp + Rượu Mơ',
+        designDesc: 'Hộp đại sắc đỏ phú quý dập nổi linh vật vàng son, quy tụ trọn bộ 7 món trà, cà phê, mứt trái cây và rượu mơ.',
+        items: [
+          'Mứt Gừng Sấy Dẻo Hũ Nhựa 100g',
+          'Hồng Táo Tân Cương Sấy Dẻo Hũ Nhựa 100g',
+          'Đậu Hà Lan Tỏi Ớt Hũ Nhựa 150g',
+          'Cà Phê Hoà Tan 3in1 Gourmet',
+          'Oolong Tea',
+          'Xoài Cao Nguyên Sấy Dẻo',
+          'Rượu Mơ Bách Hương Phú Quý'
+        ]
+      }
+    ];
+
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let activeModalItem = null;
+    let currentHeroIndex = 0;
+    const cutoutCache = new Map();
+
+    /**
+     * Tạo đồ họa SVG mặt hộp quà sắc nét tương ứng với từng mẫu trong bộ sưu tập
+     */
+    function renderGiftBoxArtwork(item) {
+      const palettes = {
+        'peacock-red': { bg1: '#A61C24', bg2: '#6B0F15', accent: '#38BDF8', gold: '#F3D078', tag: 'Tân Niên Như Ý' },
+        'emerald-goat': { bg1: '#19544D', bg2: '#0E332F', accent: '#E5C168', gold: '#F3D078', tag: 'Lộc Dương Phúc Trường' },
+        'cobalt-spring': { bg1: '#1E468C', bg2: '#102854', accent: '#FBBF24', gold: '#FDE68A', tag: 'Xuân Như Ý' },
+        'crimson-relief': { bg1: '#991B22', bg2: '#5E0E13', accent: '#F59E0B', gold: '#F3D078', tag: 'Tết Đắc Lộc' },
+        'festive-lion': { bg1: '#312E81', bg2: '#1E1B4B', accent: '#F472B6', gold: '#FDE047', tag: 'Khúc Xuân Ca' },
+        'burgundy-floral': { bg1: '#7F1D34', bg2: '#4C0D1D', accent: '#93C5FD', gold: '#E5C168', tag: 'Xuân Hòa Ca' }
+      };
+      const p = palettes[item.theme] || palettes['peacock-red'];
+
+      return `
+        <svg viewBox="0 0 400 250" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="grad-${item.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${p.bg1}" />
+              <stop offset="100%" stop-color="${p.bg2}" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="250" fill="url(#grad-${item.id})" />
+          <rect x="14" y="14" width="372" height="222" rx="4" fill="none" stroke="${p.gold}" stroke-width="1.2" stroke-opacity="0.55" />
+          <rect x="20" y="20" width="360" height="210" rx="3" fill="none" stroke="${p.gold}" stroke-width="0.6" stroke-dasharray="4 3" stroke-opacity="0.45" />
+          <circle cx="290" cy="125" r="68" fill="${p.accent}" fill-opacity="0.14" stroke="${p.gold}" stroke-width="1" stroke-opacity="0.5" />
+          <circle cx="290" cy="125" r="50" fill="none" stroke="${p.gold}" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.65" />
+          <path d="M245 165 Q275 115 315 100 Q300 135 335 155 Q290 160 245 165 Z" fill="${p.gold}" fill-opacity="0.28" stroke="${p.gold}" stroke-width="1.2" />
+          <path d="M265 95 C280 75, 315 80, 322 105" fill="none" stroke="${p.accent}" stroke-width="2" stroke-linecap="round" />
+          <circle cx="272" cy="92" r="3" fill="${p.gold}" />
+          <rect x="36" y="46" width="160" height="24" rx="3" fill="#000000" fill-opacity="0.28" stroke="${p.gold}" stroke-width="0.8" stroke-opacity="0.5" />
+          <text x="46" y="62" fill="${p.gold}" font-family="Nunito Sans, sans-serif" font-size="10" font-weight="800" letter-spacing="1.5">${item.comboCode}</text>
+          <text x="36" y="104" fill="#FFFFFF" font-family="Nunito Sans, sans-serif" font-size="20" font-weight="800">${item.collectionName}</text>
+          <text x="36" y="128" fill="${p.gold}" font-family="Nunito Sans, sans-serif" font-size="14" font-weight="700">${item.priceFormatted}</text>
+          <text x="36" y="198" fill="#FFFFFF" fill-opacity="0.75" font-family="Nunito Sans, sans-serif" font-size="11" font-weight="600">${item.jarSpec}</text>
+        </svg>
+      `;
+    }
+
+    /**
+     * Tách nền phông studio nâu trầm và mặt bàn gỗ để lấy cụm sản phẩm hộp quà sắc nét
+     */
+    function extractCleanGiftCutout(imageUrl) {
+      if (cutoutCache.has(imageUrl)) {
+        return Promise.resolve(cutoutCache.get(imageUrl));
+      }
+
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            const w = img.naturalWidth || 1024;
+            const h = img.naturalHeight || 680;
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const imageData = ctx.getImageData(0, 0, w, h);
+            const data = imageData.data;
+
+            // Vùng chứa 2 hộp quà chính (hộp mở bên trái và hộp dựng đứng bên phải)
+            const cropX = Math.floor(w * 0.02);
+            const cropY = Math.floor(h * 0.28);
+            const cropW = Math.floor(w * 0.90);
+            const cropH = Math.floor(h * 0.68);
+
+            for (let y = 0; y < h; y++) {
+              for (let x = 0; x < w; x++) {
+                const idx = (y * w + x) * 4;
+
+                // Loại bỏ toàn bộ vùng chữ tiêu đề phía trên và chén trà góc phải
+                if (
+                  y < h * 0.29 ||
+                  y > h * 0.955 ||
+                  x < w * 0.02 ||
+                  x > w * 0.91 ||
+                  (x > w * 0.62 && y > h * 0.81)
+                ) {
+                  data[idx + 3] = 0;
+                  continue;
+                }
+
+                const r = data[idx];
+                const g = data[idx + 1];
+                const b = data[idx + 2];
+
+                const max = Math.max(r, g, b);
+                const min = Math.min(r, g, b);
+                const lum = (r + g + b) / 3;
+                const sat = max === 0 ? 0 : (max - min) / max;
+
+                // Nhận diện phông studio nâu trầm & mặt bàn gỗ ấm phía dưới
+                const isWarmBrownBg =
+                  r >= g &&
+                  g >= b &&
+                  (r - b) > 10 &&
+                  (r - g) < 58 &&
+                  lum < 155 &&
+                  sat < 0.68;
+
+                // Phần kệ gỗ tối ngay dưới chân hộp đứng bên phải
+                const isDarkStand =
+                  x > w * 0.57 &&
+                  y > h * 0.77 &&
+                  lum < 85 &&
+                  sat < 0.55;
+
+                // Làm mềm biên giữa sản phẩm và nền
+                if (isDarkStand) {
+                  data[idx + 3] = 0;
+                } else if (isWarmBrownBg) {
+                  const edgeFactor = Math.max(0, Math.min(1, (lum - 115) / 40));
+                  data[idx + 3] = Math.round(edgeFactor * 45);
+                }
+              }
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+
+            // Cắt gọn theo khung bao quanh cụm hộp quà
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = cropW;
+            outCanvas.height = cropH;
+            const outCtx = outCanvas.getContext('2d');
+            outCtx.drawImage(canvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+
+            const resultUrl = outCanvas.toDataURL('image/png');
+            cutoutCache.set(imageUrl, resultUrl);
+            resolve(resultUrl);
+          } catch (err) {
+            cutoutCache.set(imageUrl, imageUrl);
+            resolve(imageUrl);
+          }
+        };
+        img.onerror = () => resolve(imageUrl);
+        img.src = imageUrl;
+      });
+    }
+
+    /**
+     * Render thanh chọn nhanh 8 mẫu hộp quà bên dưới Hero Section bằng hình ảnh gọn gàng
+     */
+    function renderHeroThumbnails() {
+      const container = document.getElementById('heroThumbnails');
+      if (!container) return;
+
+      container.innerHTML = GIFT_CATALOG.map((item, idx) => {
+        const isActive = idx === currentHeroIndex;
+        const thumbSrc = cutoutCache.get(item.imageUrl) || item.imageUrl;
+        return `
+          <button
+            type="button"
+            onclick="selectHeroSlide(${idx})"
+            title="${item.name} — ${item.priceFormatted}"
+            aria-label="${item.name}"
+            class="group relative aspect-[4/3] rounded-[6px] p-1.5 border overflow-hidden transition-all flex items-center justify-center ${isActive
+            ? 'bg-white/20 border-antiqueGoldLight ring-1 ring-antiqueGoldLight shadow-sm scale-[1.03]'
+            : 'bg-black/25 border-white/15 hover:bg-white/15 hover:border-white/40 opacity-75 hover:opacity-100'
+          }"
+          >
+            <img
+              src="${thumbSrc}"
+              alt="${item.shortName}"
+              class="hero-thumb-img w-full h-full object-contain pointer-events-none select-none drop-shadow-xs"
+              data-raw-url="${item.imageUrl}"
+            />
+            <span
+              class="absolute bottom-0 inset-x-0 h-[3px] transition-opacity ${isActive ? 'opacity-100' : 'opacity-60 group-hover:opacity-100'}"
+              style="background-color: ${item.accentColor};"
+            ></span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Chuyển slide trên Hero Section & đổi màu nền đồng bộ với sản phẩm
+     */
+    async function selectHeroSlide(index, instant = false) {
+      const total = GIFT_CATALOG.length;
+      currentHeroIndex = ((index % total) + total) % total;
+      const item = GIFT_CATALOG[currentHeroIndex];
+
+      const heroSection = document.getElementById('heroSection');
+      const cutoutImg = document.getElementById('heroProductCutout');
+
+      if (heroSection) {
+        heroSection.style.backgroundColor = item.heroBg;
+      }
+
+      document.getElementById('heroSlideCounter').textContent = `Mẫu 0${currentHeroIndex + 1} / 0${total}`;
+      document.getElementById('heroComboBadge').textContent = item.comboCode;
+      document.getElementById('heroCollectionLabel').textContent = `Bộ Sưu Tập ${item.collectionName}`;
+      document.getElementById('heroTitle').textContent = item.name;
+      document.getElementById('heroPrice').textContent = item.priceFormatted;
+      document.getElementById('heroJarSpec').textContent = item.jarSpec;
+      document.getElementById('heroDesc').textContent = item.designDesc;
+
+      const itemsListEl = document.getElementById('heroItemsList');
+      itemsListEl.innerHTML = item.items.map(gift => `
+        <li class="flex items-start gap-1.5">
+          <span class="text-antiqueGoldLight">•</span>
+          <span class="line-clamp-1">${gift}</span>
+        </li>
+      `).join('');
+
+      renderHeroThumbnails();
+
+      if (cutoutImg) {
+        if (!instant) {
+          cutoutImg.classList.add('is-switching');
+        }
+        const cleanSrc = await extractCleanGiftCutout(item.imageUrl);
+        cutoutImg.src = cleanSrc;
+        cutoutImg.alt = item.name;
+        requestAnimationFrame(() => {
+          cutoutImg.classList.remove('is-switching');
+        });
+      }
+    }
+
+    function openCurrentHeroDetail() {
+      const item = GIFT_CATALOG[currentHeroIndex];
+      if (item) openDetailModal(item.id);
+    }
+
+    function initHeroSliderControls() {
+      const prevBtn = document.getElementById('heroPrevBtn');
+      const nextBtn = document.getElementById('heroNextBtn');
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => selectHeroSlide(currentHeroIndex - 1));
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => selectHeroSlide(currentHeroIndex + 1));
+      }
+
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('detailModal');
+        if (modal && !modal.classList.contains('hidden')) return;
+        if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+        if (e.key === 'ArrowLeft') {
+          selectHeroSlide(currentHeroIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+          selectHeroSlide(currentHeroIndex + 1);
+        }
+      });
+    }
+
+    /**
+     * Render Lưới Thẻ Catalog Sản Phẩm
+     */
+    function renderCatalogGrid(items) {
+      const grid = document.getElementById('catalogGrid');
+      const emptyState = document.getElementById('emptyState');
+      const resultCounter = document.getElementById('resultCounter');
+
+      if (!grid || !emptyState || !resultCounter) return;
+
+      resultCounter.textContent = `Hiển thị ${items.length} / ${GIFT_CATALOG.length} hộp quà`;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = items.map((item) => `
+        <article class="tilt-card reveal-item bg-white rounded-[8px] border border-borderWarm overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between group cursor-pointer" onclick="openDetailModal('${item.id}')">
+          <div>
+            <!-- Khung đồ họa mặt hộp quà -->
+            <div class="relative aspect-[16/10] bg-paper overflow-hidden border-b border-borderWarm">
+              ${renderGiftBoxArtwork(item)}
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-[4px] bg-ink/80 backdrop-blur-xs text-antiqueGoldLight text-[11px] font-extrabold tracking-wider uppercase">
+                  ${item.comboCode}
+                </span>
+                <span class="px-2 py-1 rounded-[4px] bg-white/90 text-ink text-[11px] font-bold">
+                  ${item.itemCount} món
+                </span>
+              </div>
+            </div>
+
+            <!-- Nội dung thẻ -->
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-antiqueGold">${item.collectionName}</span>
+                  <h3 class="text-lg font-extrabold text-ink group-hover:text-vermilion transition-colors leading-snug mt-0.5">
+                    ${item.name}
+                  </h3>
+                </div>
+              </div>
+
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span class="text-xl font-extrabold text-vermilion">${item.priceFormatted}</span>
+                <span class="text-xs font-semibold text-inkMuted">/ bộ hộp &amp; túi</span>
+              </div>
+
+              <p class="mt-2.5 text-xs text-inkMuted line-clamp-2 leading-relaxed">
+                ${item.designDesc}
+              </p>
+
+              <!-- Danh sách tóm tắt thành phần -->
+              <ul class="mt-4 pt-3.5 border-t border-borderWarm space-y-1.5">
+                ${item.items.slice(0, 4).map(gift => `
+                  <li class="flex items-start gap-2 text-xs text-ink font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-antiqueGold mt-1.5 shrink-0"></span>
+                    <span class="line-clamp-1">${gift}</span>
+                  </li>
+                `).join('')}
+                ${item.items.length > 4 ? `
+                  <li class="text-xs font-extrabold text-vermilion pl-3.5">
+                    + ${item.items.length - 4} tặng phẩm cao cấp khác...
+                  </li>
+                ` : ''}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Chân thẻ -->
+          <div class="px-5 py-3.5 bg-paper/70 border-t border-borderWarm flex items-center justify-between">
+            <span class="text-[11px] font-bold text-inkMuted">${item.jarSpec}</span>
+            <span class="inline-flex items-center gap-1 text-xs font-extrabold text-vermilion group-hover:translate-x-0.5 transition-transform">
+              Xem chi tiết
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </div>
+        </article>
+      `).join('');
+
+      init3DTiltCards();
+      observeRevealElements();
+    }
+
+    /**
+     * Lọc dữ liệu kết hợp từ khóa tìm kiếm và Tên Bộ Sưu Tập
+     */
+    function applyFilters() {
+      const query = currentSearch.trim().toLowerCase();
+
+      const filtered = GIFT_CATALOG.filter(item => {
+        let matchCollection = true;
+        if (currentFilter !== 'all') {
+          matchCollection = item.collectionKey === currentFilter;
+        }
+
+        if (!matchCollection) return false;
+
+        if (!query) return true;
+        const searchableText = [
+          item.name,
+          item.collectionName,
+          item.comboCode,
+          item.priceFormatted,
+          item.designDesc,
+          item.jarSpec,
+          ...item.items
+        ].join(' ').toLowerCase();
+
+        return searchableText.includes(query);
+      });
+
+      renderCatalogGrid(filtered);
+    }
+
+    function setupFilterAndSearch() {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.classList.remove('active', 'bg-vermilion', 'text-white', 'border-vermilion');
+            b.classList.add('bg-paper', 'text-inkMuted', 'border-borderWarm');
+          });
+          btn.classList.add('active', 'bg-vermilion', 'text-white', 'border-vermilion');
+          btn.classList.remove('bg-paper', 'text-inkMuted', 'border-borderWarm');
+
+          currentFilter = btn.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchInput && clearBtn) {
+        searchInput.addEventListener('input', (e) => {
+          currentSearch = e.target.value;
+          clearBtn.classList.toggle('hidden', currentSearch.length === 0);
+          applyFilters();
+        });
+      }
+    }
+
+    function clearSearch() {
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) searchInput.value = '';
+      currentSearch = '';
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      clearSearch();
+      const firstBtn = document.querySelector('.filter-btn[data-filter="all"]');
+      if (firstBtn) firstBtn.click();
+    }
+
+    /**
+     * Xử lý gửi biểu mẫu tư vấn B2B
+     */
+    function handleConsultSubmit(e) {
+      e.preventDefault();
+      const feedback = document.getElementById('consultFeedback');
+      if (feedback) {
+        feedback.classList.remove('hidden');
+      }
+      e.target.reset();
+    }
+
+    /**
+     * Modal Chi Tiết Thành Phần Hộp Quà
+     */
+    function openDetailModal(id) {
+      const item = GIFT_CATALOG.find(x => x.id === id);
+      if (!item) return;
+      activeModalItem = item;
+
+      document.getElementById('modalComboCode').textContent = `${item.comboCode} • BỘ SƯU TẬP ${item.collectionName.toUpperCase()}`;
+      document.getElementById('modalTitle').textContent = item.name;
+      document.getElementById('modalPrice').textContent = item.priceFormatted;
+      document.getElementById('modalDesignDesc').textContent = item.designDesc;
+      document.getElementById('modalBadgeCount').textContent = `Gồm ${item.itemCount} tặng phẩm`;
+      document.getElementById('modalBadgeJar').textContent = item.jarSpec;
+      document.getElementById('modalArtwork').innerHTML = renderGiftBoxArtwork(item);
+      document.getElementById('modalCopyText').textContent = 'Sao chép thông tin combo';
+
+      const listEl = document.getElementById('modalItemList');
+      listEl.innerHTML = item.items.map((gift, i) => `
+        <li class="flex items-start gap-2.5 p-3 rounded-[4px] bg-white border border-borderWarm text-xs sm:text-sm font-semibold text-ink">
+          <span class="w-5 h-5 rounded-[4px] bg-vermilion/10 text-vermilion font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+            ${i + 1}
+          </span>
+          <span>${gift}</span>
+        </li>
+      `).join('');
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') closeDetailModal();
+    });
+
+    /**
+     * Dữ liệu & Modal đọc chi tiết Tin tức nổi bật
+     */
+    const NEWS_ARTICLES = {
+      'xu-huong-qua-tet-2026': {
+        category: 'Xu Hướng Quà Tết',
+        date: '05/12/2026',
+        readTime: '4 phút đọc',
+        title: 'Xu hướng quà Tết doanh nghiệp 2026: Tinh tế, bản sắc Việt và cá nhân hóa logo',
+        paragraphs: [
+          'Bước sang mùa Tết 2026, các doanh nghiệp không còn ưu tiên những giỏ quà gói màng co truyền thống mà chuyển dịch mạnh mẽ sang các bộ hộp quà mỹ thuật thiết kế đồng bộ, có khả năng tái sử dụng và lưu giữ dấu ấn thương hiệu.',
+          'Những họa tiết mang đậm tinh thần Á Đông như đôi chim Khổng Tước, Song Dương Trúc Lâm hay Lân Sư Rồng được xử lý hiện đại bằng kỹ thuật ép kim, thúc nổi 3D giúp món quà vừa trang trọng khi trưng bày, vừa gửi gắm lời chúc cát tường đầu năm.',
+          'Bên trong hộp, xu hướng kết hợp giữa đặc sản Việt tuyển chọn (mứt gừng sấy dẻo, xoài cao nguyên, hồng táo, trà Oolong) cùng vang đỏ hoặc rượu mơ truyền thống đáp ứng trọn vẹn nhu cầu thưởng thức của gia đình hiện đại.'
+        ]
+      },
+      'bi-quyet-chon-qua-theo-ngan-sach': {
+        category: 'Tư Vấn B2B',
+        date: '28/11/2026',
+        readTime: '5 phút đọc',
+        title: 'Bí quyết phân bổ ngân sách quà Tết 470K – 830K cho từng nhóm đối tác & nhân sự',
+        paragraphs: [
+          'Để tối ưu hiệu quả tri ân mà vẫn kiểm soát tốt chi phí cuối năm, doanh nghiệp nên chia danh sách nhận quà thành 3 nhóm chính: Đối tác chiến lược/VIP, Khách hàng thân thiết và Đội ngũ nhân sự nội bộ.',
+          'Với nhóm nhân sự và khách hàng phổ thông, các mẫu hộp mini như Tết Đắc Lộc (470.000 VNĐ), Khúc Xuân Ca Combo 1 (480.000 VNĐ) hoặc Lộc Dương Phúc Trường (490.000 VNĐ) mang lại sự chỉn chu với 3 hũ đặc sản và 1 chai rượu mơ.',
+          'Với đối tác quan trọng hoặc ban lãnh đạo, doanh nghiệp có thể nâng cấp lên Khổng Tước Minh (580.000 VNĐ), Xuân Như Ý (740.000 VNĐ) hoặc phiên bản cao cấp nhất Xuân Hòa Ca (830.000 VNĐ) gồm 8 tặng phẩm phong phú.'
+        ]
+      },
+      'quy-trinh-ep-kim-logo-48h': {
+        category: 'Giải Pháp In Ấn',
+        date: '15/11/2026',
+        readTime: '3 phút đọc',
+        title: 'Quy trình lên mockup & ép kim logo doanh nghiệp chuẩn sắc nét chỉ trong 48 giờ',
+        paragraphs: [
+          'Cá nhân hóa thương hiệu trên hộp quà Tết giúp doanh nghiệp gia tăng độ nhận diện một cách tinh tế mỗi khi đối tác mở quà. Tại Quà Tặng Thịnh Vượng, toàn bộ quy trình dựng mockup và duyệt mẫu được rút gọn trong 48 giờ làm việc.',
+          'Ngay sau khi tiếp nhận file logo vector và bộ nhận diện của quý công ty, đội ngũ thiết kế sẽ đề xuất vị trí ép kim nhũ vàng hoặc nhũ bạc phù hợp nhất trên nắp hộp, túi xách giấy mỹ thuật và thiệp chúc mừng năm mới.',
+          'Mẫu thực tế được kiểm tra nghiêm ngặt về độ bám nhũ, độ sắc nét đường nét nhỏ trước khi đưa vào sản xuất hàng loạt và bàn giao đa điểm trên toàn quốc.'
+        ]
+      }
+    };
+
+    function openNewsModal(slug) {
+      const article = NEWS_ARTICLES[slug];
+      if (!article) return;
+      document.getElementById('newsModalMeta').textContent = `${article.category} • ${article.date} • ${article.readTime}`;
+      document.getElementById('newsModalTitle').textContent = article.title;
+      document.getElementById('newsModalBody').innerHTML = article.paragraphs
+        .map(p => `<p>${p}</p>`)
+        .join('');
+
+      const modal = document.getElementById('newsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeNewsModal() {
+      const modal = document.getElementById('newsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('newsModal').addEventListener('click', (e) => {
+      if (e.target.id === 'newsModal') closeNewsModal();
+    });
+
+    /**
+     * Bật/tắt câu hỏi thường gặp (FAQ Accordion)
+     */
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      if (!item) return;
+      const answer = item.querySelector('.faq-answer');
+      const chevron = item.querySelector('.faq-chevron');
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      if (answer) answer.classList.toggle('hidden', isExpanded);
+      if (chevron) {
+        chevron.classList.toggle('rotate-180', !isExpanded);
+        chevron.classList.toggle('text-vermilion', !isExpanded);
+        chevron.classList.toggle('text-inkMuted', isExpanded);
+      }
+    }
+
+    function copyComboSpec() {
+      if (!activeModalItem) return;
+      const textToCopy = [
+        `HỘP QUÀ TẾT: ${activeModalItem.name} (${activeModalItem.comboCode})`,
+        `Giá tham khảo: ${activeModalItem.priceFormatted}`,
+        `Thành phần (${activeModalItem.itemCount} món):`,
+        ...activeModalItem.items.map(i => `- ${i}`)
+      ].join('\n');
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = textToCopy;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('modalCopyText').textContent = 'Đã sao chép vào bộ nhớ tạm!';
+      } catch (err) {
+        document.getElementById('modalCopyText').textContent = 'Không thể sao chép tự động';
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    /**
+     * Hiệu ứng nghiêng nhẹ 3D cho thẻ sản phẩm khi di chuột
+     */
+    function init3DTiltCards() {
+      const cards = document.querySelectorAll('.tilt-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-3px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
+
+    /**
+     * Hiệu ứng cuộn trang mượt mà (Scroll Reveal)
+     */
+    function observeRevealElements() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(el => observer.observe(el));
+    }
+
+    // Khởi chạy toàn bộ hệ thống sau khi tải trang
+    window.onload = function () {
+      try {
+        selectHeroSlide(0, true);
+        GIFT_CATALOG.forEach(item => {
+          extractCleanGiftCutout(item.imageUrl).then(() => {
+            renderHeroThumbnails();
+          });
+        });
+        renderCatalogGrid(GIFT_CATALOG);
+        setupFilterAndSearch();
+        initHeroSliderControls();
+        initCustomerMarquee();
+        initTestimonialCarousel();
+        initSiteTheme();
+        observeRevealElements();
+      } catch (err) {
+        console.error('Lỗi khởi tạo Catalog:', err);
+      }
+    };
+
+    /**
+     * Chuyển đổi 3 giao diện nền cho các section (không tác động tới #heroSection)
+     */
+    const SITE_THEMES = {
+      'style-1': 'Style 1 — Di Sản Trống Đồng & Mây Ngũ Sắc',
+      'style-2': 'Style 2 — Xuân Đào Mai & Chim Én',
+      'style-3': 'Style 3 — Hoàng Gia Cát Tường (Dark Navy & Gold)'
+    };
+    const SITE_THEME_ORDER = ['style-1', 'style-2', 'style-3'];
+
+    function setSiteTheme(themeId) {
+      const validTheme = SITE_THEMES[themeId] ? themeId : 'style-1';
+      const wrapper = document.getElementById('themedSections');
+      if (wrapper) {
+        wrapper.setAttribute('data-theme', validTheme);
+      }
+
+      const label = document.getElementById('activeThemeLabel');
+      if (label) {
+        label.textContent = `Đang dùng: ${SITE_THEMES[validTheme]}`;
+      }
+
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        const isActive = btn.getAttribute('data-theme-btn') === validTheme;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+
+      try {
+        localStorage.setItem('quatang_site_theme', validTheme);
+      } catch (e) { }
+    }
+
+    function cycleSiteTheme() {
+      const wrapper = document.getElementById('themedSections');
+      const current = wrapper ? wrapper.getAttribute('data-theme') : 'style-1';
+      const idx = SITE_THEME_ORDER.indexOf(current);
+      const next = SITE_THEME_ORDER[(idx + 1) % SITE_THEME_ORDER.length];
+      setSiteTheme(next);
+    }
+
+    function initSiteTheme() {
+      let saved = 'style-1';
+      try {
+        const stored = localStorage.getItem('quatang_site_theme');
+        if (stored && SITE_THEMES[stored]) saved = stored;
+      } catch (e) { }
+      setSiteTheme(saved);
+    }
+
+    /**
+     * Nhân bản danh sách logo khách hàng để chạy marquee phải -> trái vô hạn
+     */
+    function initCustomerMarquee() {
+      const primary = document.getElementById('customerMarqueePrimary');
+      const clone = document.getElementById('customerMarqueeClone');
+      if (primary && clone) {
+        clone.innerHTML = primary.innerHTML;
+      }
+    }
+
+    /**
+     * Slider Carousel cho phần Đánh giá khách hàng
+     */
+    let testimonialIndex = 0;
+
+    function getTestimonialVisibleCount() {
+      if (window.innerWidth >= 1024) return 3;
+      if (window.innerWidth >= 768) return 2;
+      return 1;
+    }
+
+    function updateTestimonialSlider() {
+      const track = document.getElementById('testimonialTrack');
+      if (!track) return;
+      const cards = track.querySelectorAll('.testimonial-card');
+      if (!cards.length) return;
+
+      const visibleCount = getTestimonialVisibleCount();
+      const maxIndex = Math.max(0, cards.length - visibleCount);
+      if (testimonialIndex > maxIndex) testimonialIndex = 0;
+      if (testimonialIndex < 0) testimonialIndex = maxIndex;
+
+      const cardWidth = cards[0].getBoundingClientRect().width;
+      const gap = 24; // gap-6 = 1.5rem = 24px
+      track.style.transform = `translateX(-${testimonialIndex * (cardWidth + gap)}px)`;
+    }
+
+    function slideTestimonials(step) {
+      const track = document.getElementById('testimonialTrack');
+      if (!track) return;
+      const cards = track.querySelectorAll('.testimonial-card');
+      const visibleCount = getTestimonialVisibleCount();
+      const maxIndex = Math.max(0, cards.length - visibleCount);
+
+      testimonialIndex += step;
+      if (testimonialIndex > maxIndex) testimonialIndex = 0;
+      if (testimonialIndex < 0) testimonialIndex = maxIndex;
+
+      updateTestimonialSlider();
+    }
+
+    function initTestimonialCarousel() {
+      updateTestimonialSlider();
+      window.addEventListener('resize', updateTestimonialSlider);
+    }
+  </script>
+</body>
+
+</html>

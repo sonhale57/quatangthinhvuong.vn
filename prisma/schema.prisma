@@ -1,0 +1,404 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// 1. RBAC: ROLES, PERMISSIONS & USERS
+// ============================================================================
+
+model Role {
+  id          Int              @id @default(autoincrement())
+  code        String           @unique @db.VarChar(64)
+  nameVi      String           @db.VarChar(120)
+  nameEn      String           @db.VarChar(120)
+  description String?          @db.VarChar(255)
+  isSystem    Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  users       User[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          Int              @id @default(autoincrement())
+  module      String           @db.VarChar(64)
+  action      String           @db.VarChar(32)
+  code        String           @unique @db.VarChar(100)
+  labelVi     String           @db.VarChar(150)
+  labelEn     String           @db.VarChar(150)
+  roles       RolePermission[]
+
+  @@index([module])
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       Int
+  permissionId Int
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique @db.VarChar(191)
+  passwordHash String    @db.VarChar(255)
+  fullName     String    @db.VarChar(150)
+  avatarUrl    String?   @db.VarChar(500)
+  roleId       Int
+  role         Role      @relation(fields: [roleId], references: [id])
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  posts        Post[]
+
+  @@index([roleId])
+  @@map("users")
+}
+
+// ============================================================================
+// 2. CMS TAXONOMIES & CONTENT (BILINGUAL VI / EN + SEO / GEO)
+// ============================================================================
+
+enum CategoryType {
+  PRODUCT
+  POST
+  SERVICE
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model Category {
+  id            Int          @id @default(autoincrement())
+  type          CategoryType
+  parentId      Int?
+  parent        Category?    @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children      Category[]   @relation("CategoryTree")
+  slug          String       @unique @db.VarChar(191)
+  nameVi        String       @db.VarChar(191)
+  nameEn        String       @db.VarChar(191)
+  descriptionVi String?      @db.Text
+  descriptionEn String?      @db.Text
+  seoTitleVi    String?      @db.VarChar(255)
+  seoTitleEn    String?      @db.VarChar(255)
+  seoDescVi     String?      @db.Text
+  seoDescEn     String?      @db.Text
+  sortOrder     Int          @default(0)
+  isActive      Boolean      @default(true)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  products      Product[]
+  posts         Post[]
+  services      Service[]
+
+  @@index([type, isActive])
+  @@map("categories")
+}
+
+model Product {
+  id              Int           @id @default(autoincrement())
+  categoryId      Int?
+  category        Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  slug            String        @unique @db.VarChar(191)
+  comboCode       String        @db.VarChar(80)
+  nameVi          String        @db.VarChar(255)
+  nameEn          String        @db.VarChar(255)
+  shortNameVi     String        @db.VarChar(150)
+  shortNameEn     String        @db.VarChar(150)
+  price           Decimal       @db.Decimal(12, 0)
+  jarSpecVi       String        @db.VarChar(191)
+  jarSpecEn       String        @db.VarChar(191)
+  designDescVi    String        @db.Text
+  designDescEn    String        @db.Text
+  itemsVi         Json
+  itemsEn         Json
+  heroBg          String        @default("#8B1E24") @db.VarChar(32)
+  accentColor     String        @default("#E5C168") @db.VarChar(32)
+  themeKey        String        @default("peacock-red") @db.VarChar(64)
+  imageUrl        String?       @db.VarChar(500)
+  gallery         Json?
+  isFeaturedHero  Boolean       @default(true)
+  status          PublishStatus @default(PUBLISHED)
+  // SEO & GEO fields
+  seoTitleVi      String?       @db.VarChar(255)
+  seoTitleEn      String?       @db.VarChar(255)
+  seoDescVi       String?       @db.Text
+  seoDescEn       String?       @db.Text
+  answerCapsuleVi String?       @db.Text
+  answerCapsuleEn String?       @db.Text
+  canonicalUrl    String?       @db.VarChar(500)
+  noIndex         Boolean       @default(false)
+  includeInLlms   Boolean       @default(true)
+  sortOrder       Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, sortOrder])
+  @@index([categoryId])
+  @@map("products")
+}
+
+model Post {
+  id              Int           @id @default(autoincrement())
+  categoryId      Int?
+  category        Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  authorId        Int?
+  author          User?         @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  slug            String        @unique @db.VarChar(191)
+  titleVi         String        @db.VarChar(255)
+  titleEn         String        @db.VarChar(255)
+  excerptVi       String        @db.Text
+  excerptEn       String        @db.Text
+  contentVi       String        @db.LongText
+  contentEn       String        @db.LongText
+  coverImage      String?       @db.VarChar(500)
+  coverTheme      String        @default("vermilion") @db.VarChar(32)
+  readTimeMinutes Int           @default(4)
+  status          PublishStatus @default(PUBLISHED)
+  publishedAt     DateTime?
+  // SEO & GEO fields
+  seoTitleVi      String?       @db.VarChar(255)
+  seoTitleEn      String?       @db.VarChar(255)
+  seoDescVi       String?       @db.Text
+  seoDescEn       String?       @db.Text
+  answerCapsuleVi String?       @db.Text
+  answerCapsuleEn String?       @db.Text
+  ogImage         String?       @db.VarChar(500)
+  canonicalUrl    String?       @db.VarChar(500)
+  noIndex         Boolean       @default(false)
+  includeInLlms   Boolean       @default(true)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([categoryId])
+  @@map("posts")
+}
+
+model Page {
+  id              Int           @id @default(autoincrement())
+  slug            String        @unique @db.VarChar(191)
+  titleVi         String        @db.VarChar(255)
+  titleEn         String        @db.VarChar(255)
+  contentVi       String        @db.LongText
+  contentEn       String        @db.LongText
+  template        String        @default("DEFAULT") @db.VarChar(64)
+  sectionsJson    Json?
+  status          PublishStatus @default(PUBLISHED)
+  // SEO & GEO fields
+  seoTitleVi      String?       @db.VarChar(255)
+  seoTitleEn      String?       @db.VarChar(255)
+  seoDescVi       String?       @db.Text
+  seoDescEn       String?       @db.Text
+  answerCapsuleVi String?       @db.Text
+  answerCapsuleEn String?       @db.Text
+  canonicalUrl    String?       @db.VarChar(500)
+  noIndex         Boolean       @default(false)
+  includeInLlms   Boolean       @default(true)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status])
+  @@map("pages")
+}
+
+model Service {
+  id              Int           @id @default(autoincrement())
+  categoryId      Int?
+  category        Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  slug            String        @unique @db.VarChar(191)
+  titleVi         String        @db.VarChar(255)
+  titleEn         String        @db.VarChar(255)
+  summaryVi       String        @db.Text
+  summaryEn       String        @db.Text
+  contentVi       String        @db.LongText
+  contentEn       String        @db.LongText
+  icon            String        @default("Sparkles") @db.VarChar(64)
+  coverImage      String?       @db.VarChar(500)
+  highlightsVi    Json?
+  highlightsEn    Json?
+  status          PublishStatus @default(PUBLISHED)
+  // SEO & GEO fields
+  seoTitleVi      String?       @db.VarChar(255)
+  seoTitleEn      String?       @db.VarChar(255)
+  seoDescVi       String?       @db.Text
+  seoDescEn       String?       @db.Text
+  answerCapsuleVi String?       @db.Text
+  answerCapsuleEn String?       @db.Text
+  noIndex         Boolean       @default(false)
+  includeInLlms   Boolean       @default(true)
+  sortOrder       Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, sortOrder])
+  @@map("services")
+}
+
+// ============================================================================
+// 3. STOREFRONT BLOCKS: FAQ, TESTIMONIALS, PARTNER LOGOS
+// ============================================================================
+
+model Faq {
+  id         Int      @id @default(autoincrement())
+  questionVi String   @db.VarChar(500)
+  questionEn String   @db.VarChar(500)
+  answerVi   String   @db.Text
+  answerEn   String   @db.Text
+  sortOrder  Int      @default(0)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@map("faqs")
+}
+
+model Testimonial {
+  id             Int      @id @default(autoincrement())
+  customerName   String   @db.VarChar(150)
+  roleVi         String   @db.VarChar(255)
+  roleEn         String   @db.VarChar(255)
+  companyName    String   @db.VarChar(191)
+  avatarInitials String   @db.VarChar(8)
+  avatarBg       String   @default("#8B1E24") @db.VarChar(32)
+  rating         Int      @default(5)
+  orderTagVi     String   @db.VarChar(120)
+  orderTagEn     String   @db.VarChar(120)
+  quoteVi        String   @db.Text
+  quoteEn        String   @db.Text
+  sortOrder      Int      @default(0)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@map("testimonials")
+}
+
+model PartnerLogo {
+  id         Int      @id @default(autoincrement())
+  name       String   @db.VarChar(120)
+  subTitle   String   @db.VarChar(120)
+  industryVi String   @db.VarChar(150)
+  industryEn String   @db.VarChar(150)
+  logoUrl    String?  @db.VarChar(500)
+  svgKey     String   @default("building") @db.VarChar(64)
+  sortOrder  Int      @default(0)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@map("partner_logos")
+}
+
+// ============================================================================
+// 4. FORMS & SUBMISSIONS (B2B LEADS)
+// ============================================================================
+
+enum SubmissionStatus {
+  NEW
+  CONTACTED
+  QUOTED
+  WON
+  ARCHIVED
+}
+
+model Form {
+  id            Int              @id @default(autoincrement())
+  code          String           @unique @db.VarChar(80)
+  nameVi        String           @db.VarChar(191)
+  nameEn        String           @db.VarChar(191)
+  descriptionVi String?          @db.Text
+  descriptionEn String?          @db.Text
+  fieldsSchema  Json
+  notifyEmail   String?          @db.VarChar(191)
+  isActive      Boolean          @default(true)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  submissions   FormSubmission[]
+
+  @@map("forms")
+}
+
+model FormSubmission {
+  id            Int              @id @default(autoincrement())
+  formId        Int
+  form          Form             @relation(fields: [formId], references: [id], onDelete: Cascade)
+  contactName   String           @db.VarChar(150)
+  contactPhone  String           @db.VarChar(64)
+  companyName   String?          @db.VarChar(191)
+  quantityRange String?          @db.VarChar(120)
+  collectionRef String?          @db.VarChar(191)
+  note          String?          @db.Text
+  dataJson      Json?
+  status        SubmissionStatus @default(NEW)
+  internalNotes String?          @db.Text
+  sourceUrl     String?          @db.VarChar(500)
+  ipAddress     String?          @db.VarChar(64)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([formId, status])
+  @@index([createdAt])
+  @@map("form_submissions")
+}
+
+// ============================================================================
+// 5. DYNAMIC SITE SETTINGS & GOOGLE INTEGRATIONS (NO HARDCODED CONFIG)
+// ============================================================================
+
+model SiteSetting {
+  id        Int      @id @default(autoincrement())
+  group     String   @db.VarChar(64)
+  key       String   @unique @db.VarChar(120)
+  valueJson Json
+  updatedAt DateTime @updatedAt
+
+  @@index([group])
+  @@map("site_settings")
+}
+
+enum IntegrationProvider {
+  GA4
+  GSC
+  GTM
+  GOOGLE_ADS
+}
+
+enum ConnectionStatus {
+  UNCONFIGURED
+  CONNECTED
+  ERROR
+}
+
+model IntegrationConfig {
+  id               Int                 @id @default(autoincrement())
+  provider         IntegrationProvider @unique
+  isEnabled        Boolean             @default(false)
+  publicConfigJson Json
+  encryptedSecrets String?             @db.LongText
+  lastCheckedAt    DateTime?
+  lastCheckStatus  ConnectionStatus    @default(UNCONFIGURED)
+  lastCheckMessage String?             @db.Text
+  updatedAt        DateTime            @updatedAt
+
+  @@map("integration_configs")
+}
